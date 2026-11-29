@@ -403,6 +403,20 @@ footer a{color:var(--cinza)}
 footer .wrap{flex-direction:column;align-items:stretch;gap:20px}
 footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;width:100%}
 
+/* voltar ao topo */
+.topo-btn{position:fixed;right:20px;bottom:24px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--marinho);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(15,41,66,.55);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s,background .2s,bottom .3s ease}
+.topo-btn.on{opacity:1;visibility:visible;transform:none}
+.topo-btn:hover{background:#173B5E;transform:translateY(-3px)}
+.topo-btn:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.topo-btn svg.anel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.topo-btn .trilho{fill:none;stroke:rgba(255,255,255,.16);stroke-width:3}
+.topo-btn .prog{fill:none;stroke:var(--turq);stroke-width:3;stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8;transition:stroke-dashoffset .1s linear}
+.topo-btn .seta{position:relative;transition:transform .2s}
+.topo-btn:hover .seta{transform:translateY(-2px)}
+.topo-btn .dica{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);background:var(--marinho);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+@media (hover:hover){.topo-btn:hover .dica,.topo-btn:focus-visible .dica{opacity:1;transform:translate(0,-50%)}}
+@media (max-width:760px){.topo-btn{width:46px;height:46px;right:14px;bottom:20px}body.com-barra .topo-btn{bottom:84px}}
+
 /* barra fixa no celular */
 .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;background:rgba(15,41,66,.96);border-radius:999px;padding:8px;box-shadow:0 14px 30px rgba(15,41,66,.3);transform:translateY(130%);transition:transform .3s ease}
 .barra.on{transform:none}
@@ -909,6 +923,12 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
   </div>
 </footer>
 
+<button type="button" class="topo-btn" id="topo-btn" aria-label="Voltar ao topo">
+  <svg class="anel" viewBox="0 0 52 52" aria-hidden="true"><circle class="trilho" cx="26" cy="26" r="24"/><circle class="prog" id="topo-prog" cx="26" cy="26" r="24"/></svg>
+  <svg class="seta" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  <span class="dica" aria-hidden="true">Voltar ao topo</span>
+</button>
+
 <div class="barra" id="barra">
   <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar</a>
   <a class="btn btn-ghost" href="#piloto" aria-label="30 dias grátis no piloto"><svg width="20" height="20"><use href="#presente"/></svg></a>
@@ -920,12 +940,20 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
   var $ = function(id){return document.getElementById(id)};
 
   /* topo + barra fixa no celular */
-  var h=$('topo'), barra=$('barra'), hero=document.querySelector('.hero');
+  var h=$('topo'), barra=$('barra'), hero=document.querySelector('.hero'), topoBtn=$('topo-btn'), topoProg=$('topo-prog');
+  topoBtn.addEventListener('click',function(){
+    scrollTo({top:0,behavior:reduz?'auto':'smooth'});
+    var alvo=document.querySelector('.marca'); if(alvo){alvo.focus({preventScroll:true})}
+  });
   function rolar(){
     h.classList.toggle('rolou',scrollY>8);
     var passouHero = scrollY > hero.offsetTop+hero.offsetHeight-80;
     var noFim = (innerHeight+scrollY) > (document.body.scrollHeight-280);
     barra.classList.toggle('on', passouHero && !noFim);
+    document.body.classList.toggle('com-barra', barra.classList.contains('on') && getComputedStyle(barra).display!=='none');
+    var max=document.documentElement.scrollHeight-innerHeight, pct=max>0?Math.min(scrollY/max,1):0;
+    topoBtn.classList.toggle('on', scrollY>innerHeight*1.2);
+    topoProg.style.strokeDashoffset=(150.8*(1-pct)).toFixed(1);
   }
   addEventListener('scroll',rolar,{passive:true}); rolar();
 
