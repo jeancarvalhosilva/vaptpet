@@ -66,11 +66,13 @@ header.rolou{border-bottom-color:var(--borda)}
 .nav a:hover{color:var(--turq-t)}
 .nav .entrar{font-weight:700}
 @media (max-width:900px){.nav .lnk{display:none}}
+@media (max-width:600px){.so-desk{display:none}.selo{font-size:12px;letter-spacing:.03em;padding:7px 12px}}
 
 /* hero */
 .hero{padding:56px 0 64px;background:radial-gradient(circle at 8% 0%,#DDF5F8 0,transparent 45%),radial-gradient(circle at 96% 80%,#FFE3DC 0,transparent 42%)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .selo{display:inline-flex;align-items:center;gap:8px;background:var(--marinho);color:var(--branco);font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.05em;padding:7px 14px;border-radius:999px}
+.selo{white-space:nowrap;max-width:100%}
 .selo i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:pulsa 2s infinite}
 @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .hero h1{font-weight:900;font-size:clamp(38px,6.2vw,64px);line-height:1.02;margin:20px 0 0}
@@ -391,7 +393,7 @@ footer a{color:var(--cinza)}
       <a class="lnk" href="#experimente">Experimente</a>
       <a class="lnk" href="#sua-marca">Sua marca</a>
       <a class="lnk" href="#recursos">Recursos</a>
-      <a class="entrar" href="#piloto">3 meses grátis</a>
+      <a class="entrar so-desk" href="#piloto">30 dias grátis</a>
       <a class="btn btn-sm js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">Quero testar</a>
     </nav>
   </div>
@@ -403,17 +405,17 @@ footer a{color:var(--cinza)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="selo"><i></i>Piloto aberto em Londrina e região · 3 meses grátis</span>
+      <span class="selo"><i></i>Piloto em Londrina<span class="so-desk">&nbsp;e região</span> · 30 dias grátis</span>
       <h1>Menos tempo no celular. <em>Mais pets saindo cheirosos.</em></h1>
       <p class="lead">O <b>VaptPet</b> é o app feito <b>só para banho e tosa</b>. Você marca, atende, avisa o tutor e recebe no Pix, tudo em poucos toques e com o <b>nome e o logo do seu pet shop</b>.</p>
       <div class="acoes">
         <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar no meu negócio</a>
-        <a class="btn btn-ghost" href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#presente"/></svg>Ganhar 3 meses grátis</a>
+        <a class="btn btn-ghost" href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#presente"/></svg>Ganhar 30 dias grátis</a>
       </div>
       <ul class="provas">
         <li><svg width="18" height="18"><use href="#ok"/></svg>Sem baixar nada: abre no navegador</li>
         <li><svg width="18" height="18"><use href="#ok"/></svg>Android, iPhone e computador</li>
-        <li><svg width="18" height="18"><use href="#ok"/></svg>3 meses grátis para quem entra no piloto</li>
+        <li><svg width="18" height="18"><use href="#ok"/></svg>30 dias grátis para quem se cadastrar no piloto</li>
       </ul>
     </div>
 
@@ -719,15 +721,16 @@ footer a{color:var(--cinza)}
 <section style="padding-top:0" id="piloto">
   <div class="wrap">
     <div class="oferta revela">
-      <div class="selo-gratis" aria-hidden="true"><b>3</b><span>meses<br>grátis</span><small>no piloto</small></div>
+      <div class="selo-gratis" aria-hidden="true"><b>30</b><span>dias<br>grátis</span><small>no piloto</small></div>
       <div>
         <span class="eyebrow">Piloto VaptPet</span>
-        <h2>Entre no piloto e use o VaptPet <em style="color:#FFB4A2">3 meses grátis</em>.</h2>
+        <h2>Cadastre-se no piloto e use o VaptPet <em style="color:#FFB4A2">30 dias grátis</em>.</h2>
         <p class="lead">Estamos selecionando profissionais de banho e tosa de Londrina e região para usar o VaptPet no dia a dia e ajudar a definir as próximas funções.</p>
         <ol class="passos">
           <li><div><b>Responda à pesquisa</b>Leva poucos minutos e conta como é o seu dia a dia.</div></li>
           <li><div><b>Fale com a gente no WhatsApp</b>A JDE Tecnologia libera o seu acesso.</div></li>
-          <li><div><b>Use por 3 meses sem pagar</b>Agenda, atendimento, WhatsApp e caixa, com a cara do seu negócio.</div></li>
+          <li><div><b>Use 30 dias sem pagar</b>Agenda, atendimento, WhatsApp e caixa, com a cara do seu negócio.</div></li>
+          <li><div><b>Gostou? Condições especiais no plano anual</b>Quem participa do piloto tem condições especiais para assinar o plano anual.</div></li>
         </ol>
         <div class="acoes">
           <a class="btn" href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#presente"/></svg>Responder a pesquisa</a>
@@ -775,7 +778,7 @@ footer a{color:var(--cinza)}
       <details class="revela"><summary>Posso colocar o nome e o logo do meu pet shop?</summary><p>Pode. Em “Seu estabelecimento” você informa o nome e envia o logo (PNG ou JPG). O app recorta e ajusta sozinho e mostra no topo da tela. Sem logo, aparecem as iniciais do nome.</p></details>
       <details class="revela"><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito.</p></details>
       <details class="revela"><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Cada negócio só acessa os próprios dados, e o tratamento dos dados segue a LGPD.</p></details>
-      <details class="revela"><summary>O que é o piloto?</summary><p>Estamos começando com profissionais de banho e tosa de Londrina e região. Quem participa usa o VaptPet no dia a dia, ajuda a definir as próximas funções e ganha 3 meses grátis. Para entrar, <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">responda à pesquisa</a> ou <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">chame a gente no WhatsApp</a>.</p></details>
+      <details class="revela"><summary>O que é o piloto?</summary><p>Estamos começando com profissionais de banho e tosa de Londrina e região. Quem participa usa o VaptPet no dia a dia, ajuda a definir as próximas funções e ganha 30 dias grátis, além de condições especiais para a assinatura anual. Para entrar, <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">responda à pesquisa</a> ou <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">chame a gente no WhatsApp</a>.</p></details>
     </div>
   </div>
 </section>
@@ -785,7 +788,7 @@ footer a{color:var(--cinza)}
   <div class="wrap">
     <div class="final revela">
       <h2>Marcou. Levou. VaptPet!</h2>
-      <p class="lead">Agenda organizada, cada pet acompanhado do início ao fim e dinheiro no Pix. Entre no piloto e use 3 meses grátis.</p>
+      <p class="lead">Agenda organizada, cada pet acompanhado do início ao fim e dinheiro no Pix. Cadastre-se no piloto: 30 dias grátis e condições especiais no plano anual.</p>
       <div class="acoes">
         <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar no meu negócio</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener">
@@ -794,7 +797,7 @@ footer a{color:var(--cinza)}
         </a>
       </div>
       <p class="micro">Fale direto com a JDE Tecnologia: (43) 99951-1143</p>
-      <p class="pesq">🎁 Tem pet shop ou trabalha com banho e tosa? <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">Responda à nossa pesquisa</a> e participe do piloto com 3 meses grátis.</p>
+      <p class="pesq">🎁 Tem pet shop ou trabalha com banho e tosa? <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">Responda à nossa pesquisa</a> e participe do piloto: 30 dias grátis e condições especiais no plano anual.</p>
     </div>
   </div>
 </section>
@@ -814,7 +817,7 @@ footer a{color:var(--cinza)}
 
 <div class="barra" id="barra">
   <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar</a>
-  <a class="btn btn-ghost" href="#piloto" aria-label="3 meses grátis no piloto"><svg width="20" height="20"><use href="#presente"/></svg></a>
+  <a class="btn btn-ghost" href="#piloto" aria-label="30 dias grátis no piloto"><svg width="20" height="20"><use href="#presente"/></svg></a>
 </div>
 
 <script>
