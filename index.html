@@ -359,6 +359,50 @@ footer a{color:var(--cinza)}
 .contato a{color:#7FE3EC;font-weight:700}
 @media (max-width:860px){.oferta{grid-template-columns:1fr;padding:36px 22px}.selo-gratis{width:160px;height:160px}.selo-gratis b{font-size:54px}}
 
+/* redes sociais */
+.redes-sec{padding-top:0}
+.redes-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.redes-cab .lead{margin-top:10px}
+.redes{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.rede{--cor:#0F2942;--fundo-ico:rgba(15,41,66,.08);position:relative;display:flex;flex-direction:column;gap:18px;height:100%;padding:20px;border-radius:22px;background:var(--branco);border:1px solid var(--borda);color:var(--marinho);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,color .25s}
+.rede:before{content:"";position:absolute;inset:0;background:var(--cor);opacity:0;transition:opacity .25s;z-index:-1}
+.rede .rico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--fundo-ico);color:var(--cor);transition:background .25s,color .25s,transform .25s}
+.rede .rico svg{width:26px;height:26px}
+.rede .rtx b{display:block;font-family:Nunito,sans-serif;font-weight:900;font-size:18px;line-height:1.2}
+.rede .rtx span{display:block;font-size:14px;color:var(--cinza);transition:color .25s;overflow-wrap:anywhere}
+.rede .rtx small{display:block;font-size:13px;color:var(--cinza);margin-top:6px;transition:color .25s}
+.rede .rseta{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fundo);color:var(--marinho);transition:transform .25s,background .25s,color .25s}
+.rede:hover,.rede:focus-visible{transform:translateY(-6px);box-shadow:0 22px 40px -14px var(--sombra,rgba(15,41,66,.35));border-color:transparent;color:#fff}
+.rede:hover:before,.rede:focus-visible:before{opacity:1}
+.rede:hover .rico,.rede:focus-visible .rico{background:rgba(255,255,255,.18);color:#fff;transform:rotate(-6deg) scale(1.05)}
+.rede:hover .rtx span,.rede:hover .rtx small,.rede:focus-visible .rtx span,.rede:focus-visible .rtx small{color:rgba(255,255,255,.86)}
+.rede:hover .rseta,.rede:focus-visible .rseta{background:#fff;color:#0F2942;transform:rotate(45deg)}
+.rede:focus-visible{outline:3px solid var(--marinho);outline-offset:3px}
+.r-linkedin{--cor:#0A66C2;--fundo-ico:rgba(10,102,194,.10);--sombra:rgba(10,102,194,.55)}
+.r-instagram{--cor:linear-gradient(135deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%);--fundo-ico:linear-gradient(135deg,rgba(250,126,30,.14),rgba(214,41,118,.14),rgba(79,91,213,.14));--sombra:rgba(214,41,118,.5)}
+.r-instagram .rico{color:#D62976}
+.r-tiktok{--cor:#010101;--fundo-ico:rgba(1,1,1,.07);--sombra:rgba(0,0,0,.5)}
+.r-tiktok .rico svg{filter:drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55)}
+.r-facebook{--cor:#1877F2;--fundo-ico:rgba(24,119,242,.10);--sombra:rgba(24,119,242,.55)}
+.r-threads{--cor:#101010;--fundo-ico:rgba(16,16,16,.07);--sombra:rgba(0,0,0,.45)}
+.r-instagram:before{background:linear-gradient(135deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%)}
+.r-instagram .rico{background:linear-gradient(135deg,rgba(250,126,30,.14),rgba(214,41,118,.14),rgba(79,91,213,.14))}
+@media (max-width:1000px){.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .redes{grid-template-columns:minmax(0,1fr);gap:10px}
+  .rede{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:18px}
+  .rede .rico{width:46px;height:46px;border-radius:14px;flex:none}
+  .rede .rtx small{display:none}
+  .rede .rseta{position:static;margin-left:auto;flex:none}
+  .rede:hover,.rede:focus-visible{transform:none}
+}
+.sociais{display:flex;gap:8px;flex-wrap:wrap}
+.sociais a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--marinho);background:var(--branco);border:1px solid var(--borda);transition:background .2s,color .2s,transform .2s}
+.sociais a svg{width:18px;height:18px}
+.sociais a:hover,.sociais a:focus-visible{background:var(--marinho);color:#fff;transform:translateY(-2px)}
+footer .wrap{flex-direction:column;align-items:stretch;gap:20px}
+footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;width:100%}
+
 /* barra fixa no celular */
 .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;background:rgba(15,41,66,.96);border-radius:999px;padding:8px;box-shadow:0 14px 30px rgba(15,41,66,.3);transform:translateY(130%);transition:transform .3s ease}
 .barra.on{transform:none}
@@ -379,6 +423,11 @@ footer a{color:var(--cinza)}
   <symbol id="x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7 7 17"/></symbol>
   <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="presente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3.5 8 4.2C5.7 4.9 7 8 12 8Zm0 0s1.5-4.5 4-3.8C18.3 4.9 17 8 12 8Z"/></g></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07Z"/></symbol>
+  <symbol id="i-threads" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M19.6 7.6C18.2 4.4 15.5 2.6 12 2.6 6.6 2.6 3.4 6.3 3.4 12s3.2 9.4 8.6 9.4c4.3 0 7.4-2.4 7.4-5.9 0-3.2-2.6-5-6.1-4.7-2.6.2-4.2 1.6-4.1 3.3.1 1.6 1.6 2.6 3.5 2.5 2.7-.2 4-2.2 3.9-6.2-.1-2.6-1.6-4.4-4.4-4.4-1.8 0-3.2.7-4 2"/></symbol>
   <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
 </svg>
 
@@ -783,6 +832,46 @@ footer a{color:var(--cinza)}
   </div>
 </section>
 
+<!-- REDES SOCIAIS -->
+<section id="redes" class="redes-sec">
+  <div class="wrap">
+    <div class="redes-cab revela">
+      <div>
+        <span class="eyebrow">Redes sociais</span>
+        <h2>Acompanhe o VaptPet <em>de perto</em>.</h2>
+        <p class="lead">Dicas para o seu banho e tosa, bastidores do piloto e as novidades do app, em todas as redes.</p>
+      </div>
+    </div>
+    <ul class="redes">
+      <li class="revela"><a class="rede r-linkedin" href="https://www.linkedin.com/company/jdetecnologia" target="_blank" rel="noopener" aria-label="LinkedIn: JDE Tecnologia (abre em nova aba)">
+        <span class="rico" aria-hidden="true"><svg><use href="#i-linkedin"/></svg></span>
+        <span class="rtx"><b>LinkedIn</b><span>JDE Tecnologia</span><small>Página profissional da empresa</small></span>
+        <span class="rseta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+      <li class="revela"><a class="rede r-instagram" href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener" aria-label="Instagram: @vaptpet.app (abre em nova aba)">
+        <span class="rico" aria-hidden="true"><svg><use href="#i-instagram"/></svg></span>
+        <span class="rtx"><b>Instagram</b><span>@vaptpet.app</span><small>Dicas, bastidores e novidades</small></span>
+        <span class="rseta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+      <li class="revela"><a class="rede r-tiktok" href="https://www.tiktok.com/@vaptpet.app" target="_blank" rel="noopener" aria-label="TikTok: @vaptpet.app (abre em nova aba)">
+        <span class="rico" aria-hidden="true"><svg><use href="#i-tiktok"/></svg></span>
+        <span class="rtx"><b>TikTok</b><span>@vaptpet.app</span><small>Vídeos rápidos do dia a dia</small></span>
+        <span class="rseta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+      <li class="revela"><a class="rede r-facebook" href="https://www.facebook.com/vaptpet/" target="_blank" rel="noopener" aria-label="Facebook: /vaptpet (abre em nova aba)">
+        <span class="rico" aria-hidden="true"><svg><use href="#i-facebook"/></svg></span>
+        <span class="rtx"><b>Facebook</b><span>/vaptpet</span><small>Novidades e comunidade</small></span>
+        <span class="rseta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+      <li class="revela"><a class="rede r-threads" href="https://www.threads.com/@vaptpet.app" target="_blank" rel="noopener" aria-label="Threads: @vaptpet.app (abre em nova aba)">
+        <span class="rico" aria-hidden="true"><svg><use href="#i-threads"/></svg></span>
+        <span class="rtx"><b>Threads</b><span>@vaptpet.app</span><small>Conversas e atualizações</small></span>
+        <span class="rseta" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- CTA FINAL -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -791,10 +880,7 @@ footer a{color:var(--cinza)}
       <p class="lead">Agenda organizada, cada pet acompanhado do início ao fim e dinheiro no Pix. Cadastre-se no piloto: 30 dias grátis e condições especiais no plano anual.</p>
       <div class="acoes">
         <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar no meu negócio</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          Siga @vaptpet.app
-        </a>
+        <a class="btn btn-ghost" href="#redes"><svg width="20" height="20"><use href="#i-instagram"/></svg>Siga nas redes</a>
       </div>
       <p class="micro">Fale direto com a JDE Tecnologia: (43) 99951-1143</p>
       <p class="pesq">🎁 Tem pet shop ou trabalha com banho e tosa? <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">Responda à nossa pesquisa</a> e participe do piloto: 30 dias grátis e condições especiais no plano anual.</p>
@@ -806,12 +892,20 @@ footer a{color:var(--cinza)}
 
 <footer>
   <div class="wrap">
+    <div class="linha">
     <span>© 2026 VaptPet · Um produto <a href="https://jdetecnologia.com.br" target="_blank" rel="noopener">JDE Tecnologia</a> · Londrina, PR</span>
     <nav aria-label="Rodapé">
       <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">WhatsApp (43) 99951-1143</a>
       <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">Pesquisa do piloto</a>
-      <a href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener">@vaptpet.app</a>
     </nav>
+    </div>
+    <div class="sociais" aria-label="Redes sociais">
+        <a href="https://www.linkedin.com/company/jdetecnologia" target="_blank" rel="noopener" aria-label="LinkedIn (abre em nova aba)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener" aria-label="Instagram (abre em nova aba)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://www.tiktok.com/@vaptpet.app" target="_blank" rel="noopener" aria-label="TikTok (abre em nova aba)"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+        <a href="https://www.facebook.com/vaptpet/" target="_blank" rel="noopener" aria-label="Facebook (abre em nova aba)"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+        <a href="https://www.threads.com/@vaptpet.app" target="_blank" rel="noopener" aria-label="Threads (abre em nova aba)"><svg aria-hidden="true"><use href="#i-threads"/></svg></a>
+    </div>
   </div>
 </footer>
 
