@@ -209,6 +209,32 @@ header.rolou{border-bottom-color:var(--borda)}
 .hist-g b{display:block;font-size:16px;font-family:Nunito,sans-serif;font-weight:900}
 .hist-g span{display:block;font-size:11.5px;color:var(--cinza)}
 
+/* lembrete na agenda do tutor */
+.lk{color:#027EB5;text-decoration:underline;font-weight:600}
+.agenda-sec{background:var(--branco)}
+.agenda-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.lem-tela{gap:12px!important;padding-top:34px!important}
+.agenda-wrap .vis{padding-top:46px}
+.lem-tela .ps{font-size:12px;color:var(--cinza);margin:0}
+.lem-tela h3{font-size:19px;font-weight:800;line-height:1.2;margin-top:2px}
+.lem-card{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;font-size:12.5px}
+.lem-card div{display:flex;gap:8px;align-items:flex-start}
+.lem-card svg{flex:none;color:var(--turq-t)}
+.lem-sec{font-size:11px;font-weight:800;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.lem-btn{border-radius:12px;text-align:center;font-weight:700;font-size:13px;padding:11px}
+.lem-btn.pri{background:var(--coral);color:var(--marinho)}
+.lem-btn.soft{background:#E6ECF3;color:var(--marinho)}
+.lem-nota{font-size:10.5px;color:var(--cinza);text-align:center;line-height:1.4}
+.notif{position:absolute;left:-40px;top:0;width:250px;background:rgba(255,255,255,.96);border:1px solid var(--borda);border-radius:18px;padding:12px 14px;box-shadow:0 18px 40px -12px rgba(15,41,66,.35);display:flex;gap:10px;z-index:2;animation:boia 5s ease-in-out infinite}
+.notif .ic{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--borda);display:grid;place-items:center;flex:none;color:#D93025}
+.notif small{display:block;font-size:10.5px;color:var(--cinza)}
+.notif b{display:block;font-size:13px;line-height:1.25}
+.notif span{display:block;font-size:12px;color:var(--cinza)}
+.agenda-logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.agenda-logos span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:7px 14px}
+@media (max-width:900px){.agenda-wrap{grid-template-columns:1fr}.agenda-wrap .vis{order:2}}
+@media (max-width:560px){.notif{left:50%;transform:translateX(-50%);top:0;animation:none}}
+
 /* faixa de números */
 .faixa{background:var(--marinho);color:var(--branco);padding:28px 0}
 .faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -658,7 +684,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
     <div class="demo">
       <ol class="etapas revela" id="etapas" aria-hidden="true">
         <li><span class="n" style="background:#1E3A8A">1</span><div><b>Agendado</b><span>Horário livre escolhido, sem encavalar a agenda</span></div></li>
-        <li><span class="n" style="background:#7C3AED">2</span><div><b>Confirmado</b><span>Lembrete pronto no WhatsApp do tutor</span></div></li>
+        <li><span class="n" style="background:#7C3AED">2</span><div><b>Confirmado</b><span>Lembrete no WhatsApp, com link para a agenda</span></div></li>
         <li><span class="n" style="background:#2563EB">3</span><div><b>Check-in</b><span>Foto de entrada e como o pet chegou</span></div></li>
         <li><span class="n" style="background:#16A34A">4</span><div><b>Em atendimento</b><span>A agenda mostra quem está no banho</span></div></li>
         <li><span class="n" style="background:#15803D">5</span><div><b>Pronto</b><span>Foto de saída e aviso ao tutor</span></div></li>
@@ -678,7 +704,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         </div>
 
         <div aria-live="polite">
-          <div class="efeito" id="ef-1"><div class="cap">WhatsApp abre com a mensagem pronta</div><div class="zapb">Olá Vera! Lembrando do banho + tosa higiênica do Fred em 01/12 às 08:30. Confirma? 🐾</div></div>
+          <div class="efeito" id="ef-1"><div class="cap">WhatsApp abre com a mensagem pronta</div><div class="zapb">Olá Vera! Lembrando do banho + tosa higiênica do Fred em 01/12 às 08:30. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span></div></div>
           <div class="efeito" id="ef-2"><div class="cap">Check-in às 08:27 · foto de entrada</div><div class="fotos"><span>📷</span></div><div class="obsch"><span class="chip">Sem observações</span><span class="chip on">Nós na pelagem</span><span class="chip">Pulgas/carrapatos</span></div></div>
           <div class="efeito" id="ef-3"><div class="cap">Atendimento iniciado às 08:31</div><p style="margin:6px 0 0">Na tela Hoje, o card do Fred fica verde: você sabe na hora o que está em andamento.</p></div>
           <div class="efeito" id="ef-4"><div class="cap">Concluído · tutor avisado</div><div class="zapb">Oi Vera! O Fred já está prontinho e cheiroso 🛁✨</div></div>
@@ -763,7 +789,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         <h3>O tutor fica sabendo sem precisar ligar</h3>
         <p>Mensagens prontas para confirmar o horário e avisar que o pet está pronto. Nome do tutor, do pet, serviço, data e hora já vêm preenchidos, até o “o” ou o “a” certo para macho e fêmea. Abre no seu WhatsApp e você só toca em enviar.</p>
         <div class="conversa" aria-hidden="true">
-          <div class="balao">Olá Vera! Lembrando do banho + hidratação do Bob em 01/12 às 11:00. Confirma? 🐾<small>09:12 ✓✓</small></div>
+          <div class="balao">Olá Vera! Lembrando do banho + hidratação do Bob em 03/12 às 11:00. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span><small>09:12 ✓✓</small></div>
           <div class="balao tutor">Confirmado! Levo ele lá 😊<small>09:15</small></div>
           <div class="balao">Oi Vera! O Bob já está prontinho e cheiroso 🛁✨<small>12:20 ✓✓</small></div>
         </div>
@@ -779,6 +805,41 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
           <div class="lin"><span>Recebido no Pix</span><b>R$ 85,00</b></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- LEMBRETE NA AGENDA DO TUTOR -->
+<section id="agenda-tutor" class="agenda-sec">
+  <div class="wrap agenda-wrap">
+    <figure class="vis revela" style="margin:0">
+      <div class="notif" aria-hidden="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><small>Agenda · amanhã</small><b>Banho + hidratação do Bob</b><span>11:00 · Espaço Patinhas</span></div></div>
+      <div class="cel" role="img" aria-label="Página do lembrete que o tutor abre pelo link do WhatsApp: dados do agendamento e botões para adicionar ao Google Agenda ou ao calendário do iPhone e Outlook">
+        <div class="tela lem-tela" aria-hidden="true">
+          <div><p class="ps">Espaço Patinhas</p><h3>Banho + hidratação do Bob</h3></div>
+          <div class="lem-card">
+            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Quinta-feira, 3 de dezembro</b></div>
+            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>11:00 às 12:30</span></div>
+            <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Espaço Patinhas</span></div>
+          </div>
+          <div class="lem-sec">Adicionar à minha agenda</div>
+          <div class="lem-btn pri">Google Agenda</div>
+          <div class="lem-btn soft">iPhone, Outlook ou outra agenda</div>
+          <div class="lem-nota">No Google Agenda, toque em Salvar. Pelo arquivo, o celular lembra 1 dia e 2 horas antes.</div>
+        </div>
+      </div>
+      <figcaption class="aviso">Imagem ilustrativa da página que o tutor abre pelo link.</figcaption>
+    </figure>
+    <div class="revela">
+      <span class="eyebrow">Lembrete na agenda do tutor <span class="novo">Novo</span></span>
+      <h2>O tutor não esquece. <em>A agenda do celular lembra por ele.</em></h2>
+      <p class="lead">A mensagem de confirmação no WhatsApp já vai com um link. O tutor toca, adiciona o horário à agenda dele e o próprio celular avisa antes do banho.</p>
+      <ul class="checks">
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Google Agenda, iPhone ou Outlook</b><span>Funciona com a agenda que o tutor já usa, Android ou iPhone.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Aviso 1 dia e 2 horas antes</b><span>O lembrete chega na hora certa, sem você precisar mandar outra mensagem.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Nada para o tutor instalar</b><span>O link abre no navegador com pet, serviço, data, horário e local.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Menos esquecimentos</b><span>Com o aviso no celular, fica mais difícil o tutor esquecer o horário.</span></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -992,7 +1053,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <details class="revela"><summary>Funciona no meu celular?</summary><p>Funciona em celulares Android e iPhone com navegador atualizado, e também no computador ou tablet.</p></details>
       <details class="revela"><summary>Quanto tempo leva para começar?</summary><p>Fale com a gente no WhatsApp para entrar no piloto. Com o acesso liberado, você informa o nome do seu negócio e já pode agendar. Serviços, preços, horários, logo e chave Pix podem ser ajustados com calma depois.</p></details>
       <details class="revela"><summary>Posso colocar o nome e o logo do meu pet shop?</summary><p>Pode. Em “Seu estabelecimento” você informa o nome e envia o logo (PNG ou JPG). O app recorta e ajusta sozinho e mostra no topo da tela. Sem logo, aparecem as iniciais do nome.</p></details>
-      <details class="revela"><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito.</p></details>
+      <details class="revela"><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito. Na confirmação, a mensagem já leva o link para o tutor adicionar o horário à agenda do celular dele.</p></details>
       <details class="revela"><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. A conexão é protegida, a senha tem requisitos de segurança e cada negócio só acessa os próprios dados. O tratamento dos dados segue a LGPD.</p></details>
       <details class="revela"><summary>O que é o piloto?</summary><p>Estamos começando com um grupo de profissionais de banho e tosa. Quem participa usa o VaptPet no dia a dia, ajuda a definir as próximas funções e ganha 30 dias grátis, além de condições especiais para a assinatura anual. Para entrar, <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">responda à pesquisa</a> ou <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">chame a gente no WhatsApp</a>.</p></details>
     </div>
