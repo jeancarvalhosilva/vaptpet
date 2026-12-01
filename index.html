@@ -170,7 +170,7 @@ header.rolou{border-bottom-color:var(--borda)}
 .pm-graf{margin-top:18px}
 .pm-graf .tt{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
 .pm-graf .tt span{color:var(--cinza);font-weight:500}
-.colunas{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1px solid var(--borda);padding-bottom:2px}
+.colunas{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:22px;border-bottom:1px solid var(--borda);padding-bottom:2px}
 .colunas i{flex:1;background:linear-gradient(180deg,#00B4C5,#0096A5);border-radius:6px 6px 2px 2px;height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .on .colunas i,.colunas.on i{transform:scaleY(1)}
 .eixo{display:flex;justify-content:space-between;font-size:11px;color:var(--cinza);margin-top:6px}
@@ -234,6 +234,19 @@ header.rolou{border-bottom-color:var(--borda)}
 .agenda-logos span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:7px 14px}
 @media (max-width:900px){.agenda-wrap{grid-template-columns:1fr}.agenda-wrap .vis{order:2}}
 @media (max-width:560px){.notif{left:50%;transform:translateX(-50%);top:0;animation:none}}
+
+/* etiquetas da ficha no card (vermelho risco, amarelo cuidado, verde tranquilo) */
+.etqs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.etq{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+.etq.perigo{background:#FDECEC;color:#9B1C1C}.etq.atencao{background:#FFF1DB;color:#7A4100}.etq.ok{background:#E3F4EA;color:#146C34}
+.etq-linha{display:block;font-size:10px;color:var(--marinho);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etq-linha b,.ag .p .etq-linha b{display:inline;font-size:inherit;font-weight:700}
+.cardpet .etqs .etq{font-size:12px;padding:4px 10px}
+.cardpet .etq-linha{font-size:13px}
+.colunas i{position:relative;cursor:pointer}
+.colunas i b{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--marinho);font-style:normal}
+.colunas i.sel{background:linear-gradient(180deg,#FF8466,#FF6B4A)}
+.detalhe-barra{min-height:20px;font-size:12.5px;color:var(--marinho);margin-top:8px;font-weight:600}
 
 /* faixa de números */
 .faixa{background:var(--marinho);color:var(--branco);padding:28px 0}
@@ -602,9 +615,9 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
             <div><small>Recebido</small><b>R$ 210</b></div>
           </div>
           <div class="ag s-pronto"><span class="h">08:30</span><span class="p"><b>Fred · Shih-tzu</b><small>Banho + tosa higiênica</small></span><span class="pill p-pronto">Pronto</span></div>
-          <div class="ag s-atend"><span class="h">09:00</span><span class="p"><b>Pipoca · Poodle</b><small>Tosa na tesoura</small></span><span class="pill p-atend">Em atend.</span></div>
+          <div class="ag s-atend"><span class="h">09:00</span><span class="p"><b>Pipoca · Poodle</b><small>Tosa na tesoura</small><span class="etq-linha"><b>Tosa:</b> rosto redondo</span></span><span class="pill p-atend">Em atend.</span></div>
           <div class="ag s-atra"><span class="h">09:30</span><span class="p"><b>Biscoito · Spitz</b><small>Banho · na van</small></span><span class="pill p-atra">Atrasado</span></div>
-          <div class="ag s-conf"><span class="h">11:00</span><span class="p"><b>Bob · Golden</b><small>Banho + hidratação</small></span><span class="pill p-conf">Confirmado</span></div>
+          <div class="ag s-conf"><span class="h">11:00</span><span class="p"><b>Bob · Golden</b><small>Banho + hidratação</small><span class="etqs"><span class="etq perigo">⚠ Pode morder</span><span class="etq atencao">Medroso</span></span></span><span class="pill p-conf">Confirmado</span></div>
           <div class="ag s-agen"><span class="h">14:00</span><span class="p"><b>Frida · Persa</b><small>Banho · em domicílio</small></span><span class="pill p-agen">Agendado</span></div>
           <div class="mais">+ Agendar</div>
         </div>
@@ -656,7 +669,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         <div class="tit"><b>VaptPet</b><span>Pronto para agendar</span></div>
         <div class="ff">
           <div class="lb">Nome do tutor<span class="inp" data-tipo="Vera Alves">Vera Alves</span></div>
-          <div class="lb">Celular / WhatsApp<span class="inp" data-tipo="(43) 99876-5432">(43) 99876-5432</span></div>
+          <div class="lb">Celular / WhatsApp<span class="inp" data-tipo="(00) 91234-5678">(00) 91234-5678</span></div>
           <div class="lb">Nome do pet<span class="inp" data-tipo="Bob">Bob</span></div>
           <div class="chips" aria-label="Espécie, sexo e porte são escolhidos com um toque"><span class="chip on">Cão</span><span class="chip">Gato</span><span class="chip on">Macho</span><span class="chip">Fêmea</span><span class="chip on">Grande</span></div>
           <div class="salvar" aria-hidden="true">Salvar e continuar →</div>
@@ -699,12 +712,13 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
             <span class="nm"><b>Fred · Shih-tzu</b><small>Banho + tosa higiênica · Na loja</small></span>
             <span class="pill p-agen" id="pillpet" aria-live="polite">Agendado</span>
           </div>
-          <span class="alerta">⚠ Medroso com secador: velocidade baixa</span>
+          <span class="etqs"><span class="etq atencao">Medroso</span><span class="etq ok">Dócil</span></span>
+          <span class="etq-linha"><b>Tosa:</b> higiênica, patinhas redondas</span>
           <button type="button" class="prox pulsar" id="prox">Confirmar</button>
         </div>
 
         <div aria-live="polite">
-          <div class="efeito" id="ef-1"><div class="cap">WhatsApp abre com a mensagem pronta</div><div class="zapb">Olá Vera! Lembrando do banho + tosa higiênica do Fred em 01/12 às 08:30. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span></div></div>
+          <div class="efeito" id="ef-1"><div class="cap">WhatsApp abre com a mensagem pronta</div><div class="zapb">Olá Vera! Lembrando do horário de banho + tosa higiênica do Fred em 01/12 às 08:30. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span></div></div>
           <div class="efeito" id="ef-2"><div class="cap">Check-in às 08:27 · foto de entrada</div><div class="fotos"><span>📷</span></div><div class="obsch"><span class="chip">Sem observações</span><span class="chip on">Nós na pelagem</span><span class="chip">Pulgas/carrapatos</span></div></div>
           <div class="efeito" id="ef-3"><div class="cap">Atendimento iniciado às 08:31</div><p style="margin:6px 0 0">Na tela Hoje, o card do Fred fica verde: você sabe na hora o que está em andamento.</p></div>
           <div class="efeito" id="ef-4"><div class="cap">Concluído · tutor avisado</div><div class="zapb">Oi Vera! O Fred já está prontinho e cheiroso 🛁✨</div></div>
@@ -789,7 +803,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         <h3>O tutor fica sabendo sem precisar ligar</h3>
         <p>Mensagens prontas para confirmar o horário e avisar que o pet está pronto. Nome do tutor, do pet, serviço, data e hora já vêm preenchidos, até o “o” ou o “a” certo para macho e fêmea. Abre no seu WhatsApp e você só toca em enviar.</p>
         <div class="conversa" aria-hidden="true">
-          <div class="balao">Olá Vera! Lembrando do banho + hidratação do Bob em 03/12 às 11:00. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span><small>09:12 ✓✓</small></div>
+          <div class="balao">Olá Vera! Lembrando do horário de banho + hidratação do Bob em 03/12 às 11:00. Confirma? 🐾<br><br>📅 Adicione à sua agenda: <span class="lk">link do lembrete</span><small>09:12 ✓✓</small></div>
           <div class="balao tutor">Confirmado! Levo ele lá 😊<small>09:15</small></div>
           <div class="balao">Oi Vera! O Bob já está prontinho e cheiroso 🛁✨<small>12:20 ✓✓</small></div>
         </div>
@@ -870,8 +884,8 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <span class="eyebrow">Ficha do pet</span>
       <h2>O VaptPet lembra de tudo. <em>O tutor sente o cuidado.</em></h2>
       <ul class="checks">
-        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Alerta na hora certa</b><span>“Não tosar”, temperamento e cuidados aparecem no atendimento antes de você pegar o pet.</span></div></li>
-        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>A tosa do jeitinho de sempre</b><span>Tosa preferida e observações salvas: qualquer dia, o mesmo capricho.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>A ficha vai junto com o pet <span class="novo">Novo</span></b><span>No card da tela Hoje e no atendimento: etiquetas em vermelho para risco (pode morder, não tosar), em amarelo para cuidado, a tosa preferida e as observações. Se o pet é “não tosar” e o serviço tem tosa, o app avisa para confirmar com o tutor.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>A tosa do jeitinho de sempre</b><span>Tosa preferida e cor escolhidas numa lista com busca, e você inclui as suas. Qualquer dia, o mesmo capricho.</span></div></li>
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Cliente que volta sozinho</b><span>Agende com retorno a cada 7, 15 ou 30 dias e a agenda já fica preenchida.</span></div></li>
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Vacinas à vista</b><span>Validade da polivalente e da antirrábica direto na ficha.</span></div></li>
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Histórico de cada pet <span class="novo">Novo</span></b><span>Última visita, frequência, gasto médio, faltas e todos os atendimentos anteriores, numa aba só.</span></div></li>
@@ -907,8 +921,9 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         </div>
         <div class="pm-graf">
           <div class="tt">Atendimentos por semana</div>
-          <div class="colunas" id="colunas" aria-hidden="true"></div>
+          <div class="colunas" id="colunas"></div>
           <div class="eixo" id="eixo" aria-hidden="true"></div>
+          <div class="detalhe-barra" id="detalhe-barra" aria-live="polite"></div>
         </div>
         <div class="pm-barras" aria-label="Serviços mais vendidos">
           <div class="tt" style="font-size:13px;font-weight:700">Serviços mais vendidos</div>
@@ -917,7 +932,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
           <div class="lin"><span>Tosa higiênica</span><span class="tr"><i style="--w:42%;background:#0F2942"></i></span><b>10</b></div>
           <div class="lin"><span>Hidratação</span><span class="tr"><i style="--w:25%;background:#7C5CBF"></i></span><b>6</b></div>
         </div>
-        <p class="ilustr">Dados ilustrativos. Toque em 7, 30 ou 90 dias.</p>
+        <p class="ilustr">Dados ilustrativos. Troque o período e toque nas barras para ver o detalhe.</p>
       </div>
 
       <div class="lado">
@@ -1254,9 +1269,9 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
 
   /* painel (simulação) */
   var PER={
-    '7':{fat:['R$ 1.060','▲ 6%'],at:['13','▲ 8%'],tm:['R$ 82','▼ 2%',1],fa:['3,1%','▼ 1%'],col:[2,1,3,2,1,2,2],eixo:['ter','qua','qui','sex','sáb','dom','seg'],tit:'Atendimentos por dia',sv:[6,4,2,1]},
-    '30':{fat:['R$ 4.280','▲ 12%'],at:['52','▲ 8%'],tm:['R$ 82','▲ 4%'],fa:['3,8%','▼ 2%'],col:[10,12,11,13,6],eixo:['sem 1','sem 2','sem 3','sem 4','sem 5'],tit:'Atendimentos por semana',sv:[24,17,10,6]},
-    '90':{fat:['R$ 12.640','▲ 18%'],at:['154','▲ 15%'],tm:['R$ 82','▲ 3%'],fa:['4,2%','▲ 1%',1],col:[9,10,11,12,11,12,13,12,14,13,12,15,10],eixo:['set','out','nov'],tit:'Atendimentos por semana',sv:[71,48,26,15]}
+    '7':{fat:['R$ 1.060','▲ 6%'],at:['13','▲ 8%'],tm:['R$ 82','▼ 2%',1],fa:['3,1%','▼ 1%'],col:[2,1,3,2,1,2,2],eixo:['ter','qua','qui','sex','sáb','dom','seg'],lab:['Terça','Quarta','Quinta','Sexta','Sábado','Domingo','Segunda'],tit:'Atendimentos por dia',sv:[6,4,2,1]},
+    '30':{fat:['R$ 4.280','▲ 12%'],at:['52','▲ 8%'],tm:['R$ 82','▲ 4%'],fa:['3,8%','▼ 2%'],col:[10,12,11,13,6],eixo:['sem 1','sem 2','sem 3','sem 4','sem 5'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5'],tit:'Atendimentos por semana',sv:[24,17,10,6]},
+    '90':{fat:['R$ 12.640','▲ 18%'],at:['154','▲ 15%'],tm:['R$ 82','▲ 3%'],fa:['4,2%','▲ 1%',1],col:[9,10,11,12,11,12,13,12,14,13,12,15,10],eixo:['set','out','nov'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5','Semana 6','Semana 7','Semana 8','Semana 9','Semana 10','Semana 11','Semana 12','Semana 13'],tit:'Atendimentos por semana',sv:[71,48,26,15]}
   };
   var pm=$('painel-mk'), colunas=$('colunas'), eixo=$('eixo');
   function painel(k){
@@ -1267,7 +1282,13 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       v.className='var '+(d[c][2]?'ruim':'bom');
     });
     colunas.innerHTML='';
-    d.col.forEach(function(n){var i=document.createElement('i');i.style.setProperty('--h',Math.round(n/mx*100)+'%');colunas.appendChild(i)});
+    var rot=d.rot||d.eixo; $('detalhe-barra').textContent='';
+    d.col.forEach(function(n,j){var i=document.createElement('i');i.style.setProperty('--h',Math.round(n/mx*100)+'%');
+      var nb=document.createElement('b');nb.textContent=n;i.appendChild(nb);
+      i.setAttribute('role','button');i.tabIndex=0;i.setAttribute('aria-label',(d.lab[j])+': '+n+' atendimentos');
+      var mostra=function(){colunas.querySelectorAll('i').forEach(function(x){x.classList.remove('sel')});i.classList.add('sel');$('detalhe-barra').textContent=d.lab[j]+': '+n+(n===1?' atendimento':' atendimentos')};
+      i.addEventListener('click',mostra);i.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();mostra()}});
+      colunas.appendChild(i)});
     eixo.innerHTML='';
     d.eixo.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;eixo.appendChild(sp)});
     pm.querySelector('.pm-graf .tt').textContent=d.tit;
