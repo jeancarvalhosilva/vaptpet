@@ -132,6 +132,83 @@ header.rolou{border-bottom-color:var(--borda)}
 .s-atra{background:#FEF2F0;border-color:#F5C2BB;border-left-color:#D9480F}.p-atra{background:#FDECEC;color:#A8390B}
 @media (max-width:380px){.cel{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}
 
+/* topo do app (layout atual: pet shop à esquerda, VaptPet à direita) */
+.cab2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.emarca{display:flex;align-items:center;gap:7px;min-width:0}
+.etile2{width:38px;height:38px;border-radius:9px;border:1px solid #B8E8ED;background:#E0F6F8;color:#005A63;display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:900;font-size:13px;flex:none;overflow:hidden}
+.etile2.com-logo{background:#fff;border-color:#E4E7EC}
+.etile2 img{width:100%;height:100%;object-fit:contain}
+.ename2{font-family:Nunito,sans-serif;font-weight:800;font-size:13.5px;line-height:1.15;color:var(--marinho);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:130px}
+.vmk{display:flex;align-items:center;gap:4px;flex:none}
+.vmk img{height:20px;width:auto}
+.vmk .brand{font-size:16px}
+.dia2{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
+.dia2 small{font-size:10.5px;color:var(--cinza)}
+.tela h3.hoje{font-size:21px;font-weight:800;line-height:1.1;margin-top:-4px}
+.kpis2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpis2 div{background:var(--branco);border-radius:12px;padding:7px 8px}
+.kpis2 small{display:block;font-size:9.5px;color:var(--cinza)}
+.kpis2 b{display:block;font-size:14px;font-weight:800;line-height:1.25;white-space:nowrap}
+.destaque-marca{outline:3px dashed var(--coral);outline-offset:5px;border-radius:12px;animation:realce 2.4s ease-in-out infinite}
+.novo{display:inline-block;vertical-align:middle;background:var(--coral);color:var(--marinho);font-family:Nunito,sans-serif;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:6px;line-height:1.3}
+
+/* gestão: painel + serviços */
+.gestao-sec{background:linear-gradient(180deg,var(--fundo) 0%,#EAF6F8 100%)}
+.gestao{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:48px;align-items:start}
+.painel-mk{background:#fff;border:1px solid var(--borda);border-radius:26px;padding:22px;box-shadow:0 24px 50px -20px rgba(15,41,66,.25)}
+.pm-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pm-topo b{font-family:Nunito,sans-serif;font-size:19px;font-weight:900}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);background:var(--fundo);border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:none;font:600 13px Inter,sans-serif;color:var(--cinza);padding:7px 12px;border-radius:9px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--marinho);box-shadow:0 1px 3px rgba(15,41,66,.15)}
+.pm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pm-kpi{background:var(--fundo);border-radius:14px;padding:12px}
+.pm-kpi small{display:block;font-size:12px;color:var(--cinza)}
+.pm-kpi strong{display:block;font-family:Nunito,sans-serif;font-size:21px;font-weight:900;line-height:1.2;margin:2px 0;white-space:nowrap}
+.var{font-size:12px;font-weight:700;white-space:nowrap}
+.var.bom{color:#146C34}.var.ruim{color:#B42318}
+.pm-graf{margin-top:18px}
+.pm-graf .tt{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.pm-graf .tt span{color:var(--cinza);font-weight:500}
+.colunas{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1px solid var(--borda);padding-bottom:2px}
+.colunas i{flex:1;background:linear-gradient(180deg,#00B4C5,#0096A5);border-radius:6px 6px 2px 2px;height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.on .colunas i,.colunas.on i{transform:scaleY(1)}
+.eixo{display:flex;justify-content:space-between;font-size:11px;color:var(--cinza);margin-top:6px}
+.pm-barras{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.pm-barras .lin{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px}
+.pm-barras .tr{height:10px;border-radius:6px;background:var(--fundo);overflow:hidden}
+.pm-barras .tr i{display:block;height:100%;border-radius:6px;width:var(--w);transition:width .5s ease}
+.ilustr{font-size:12px;color:var(--cinza);font-style:italic;margin:14px 0 0}
+.lado{display:flex;flex-direction:column;gap:18px}
+.serv-mk{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:18px;box-shadow:0 14px 30px -16px rgba(15,41,66,.2)}
+.serv-mk .st{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.serv-mk .st b{font-size:16px}
+.tabs-esp{display:inline-flex;background:var(--fundo);border-radius:10px;padding:3px;font-size:12.5px;font-weight:700}
+.tabs-esp span{padding:5px 10px;border-radius:8px;color:var(--cinza)}
+.tabs-esp span.on{background:#fff;color:var(--marinho);box-shadow:0 1px 2px rgba(15,41,66,.15)}
+.precos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.precos div{border:1.5px solid #CFD8E3;border-radius:12px;padding:8px;text-align:center}
+.precos small{display:block;font-size:11px;color:var(--cinza);font-weight:600}
+.precos b{font-size:14px;white-space:nowrap}
+.precos .off{border-style:dashed;color:#98A2B3}
+.acoes-mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.acoes-mk span{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 11px;background:#E0F6F8;color:#005A63}
+.acoes-mk span.cor{background:#FFE9E3;color:#A8390B}
+@media (max-width:960px){.gestao{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.painel-mk{padding:16px}.pm-barras .lin{grid-template-columns:88px minmax(0,1fr) auto}}
+
+/* histórico */
+.coluna-ficha{display:flex;flex-direction:column;gap:14px;max-width:400px;width:100%;margin:0 auto}
+.coluna-ficha .ficha{max-width:none}
+.hist{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:16px;box-shadow:0 14px 30px -16px rgba(15,41,66,.18)}
+.hist .ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hist .ht b{font-size:15px}
+.hist-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hist-g div{background:var(--fundo);border-radius:12px;padding:9px 10px}
+.hist-g small{display:block;font-size:11.5px;color:var(--cinza)}
+.hist-g b{display:block;font-size:16px;font-family:Nunito,sans-serif;font-weight:900}
+.hist-g span{display:block;font-size:11.5px;color:var(--cinza)}
+
 /* faixa de números */
 .faixa{background:var(--marinho);color:var(--branco);padding:28px 0}
 .faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -455,7 +532,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <a class="lnk" href="#sem-formulario">Por que o VaptPet</a>
       <a class="lnk" href="#experimente">Experimente</a>
       <a class="lnk" href="#sua-marca">Sua marca</a>
-      <a class="lnk" href="#recursos">Recursos</a>
+      <a class="lnk" href="#gestao">Gestão</a>
       <a class="entrar so-desk" href="#piloto">30 dias grátis</a>
       <a class="btn btn-sm js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">Quero testar</a>
     </nav>
@@ -487,15 +564,16 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <div class="flutua f2" aria-hidden="true"><span class="bolinha" style="background:#E0F6F8;color:#00707B;font-weight:900;font-family:Nunito,sans-serif">Pix</span><span><b>R$ 85,00 recebido</b><small>QR Code na tela</small></span></div>
       <div class="cel" role="img" aria-label="Tela Hoje do VaptPet com o nome do pet shop no topo e os atendimentos do dia por status">
         <div class="tela" aria-hidden="true">
-          <div class="cab">
-            <div class="mk"><span class="l"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span><small>Marcou. Levou. VaptPet!</small></div>
-            <div class="estab"><span class="en">Espaço Patinhas</span><span class="etile">EP</span></div>
+          <div class="cab2">
+            <span class="emarca"><span class="etile2">EP</span><span class="ename2">Espaço Patinhas</span></span>
+            <span class="vmk"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span>
           </div>
-          <div class="dia"><div><small>sábado, 28 de novembro · 09:40</small><h3>Hoje</h3></div><span class="sinc">Sincronizado</span></div>
-          <div class="kpis">
-            <div><b>7</b><small>atendimentos</small></div>
-            <div><b>2</b><small>em andamento</small></div>
-            <div><b>R$ 210</b><small>recebido</small></div>
+          <div class="dia2"><small>terça-feira, 1 de dezembro · 09:40</small><span class="sinc">Sincronizado</span></div>
+          <h3 class="hoje">Hoje</h3>
+          <div class="kpis2">
+            <div><small>Atendidos</small><b>3 de 7</b></div>
+            <div><small>Previsto</small><b>R$ 485</b></div>
+            <div><small>Recebido</small><b>R$ 210</b></div>
           </div>
           <div class="ag s-pronto"><span class="h">08:30</span><span class="p"><b>Thor · Shih-tzu</b><small>Banho + tosa higiênica</small></span><span class="pill p-pronto">Pronto</span></div>
           <div class="ag s-atend"><span class="h">09:00</span><span class="p"><b>Mel · Poodle</b><small>Tosa na tesoura</small></span><span class="pill p-atend">Em atend.</span></div>
@@ -626,7 +704,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
     <div class="revela">
       <span class="eyebrow" style="color:#7FE3EC">Com a cara do seu negócio</span>
       <h2>Não é “mais um app”. <em>É o app do seu pet shop.</em></h2>
-      <p class="lead">O nome e o logo do seu negócio aparecem no topo do app, todos os dias. Faça o teste aqui:</p>
+      <p class="lead">O logo e o nome do seu negócio ficam em destaque no topo do app, à esquerda, todos os dias. Faça o teste aqui:</p>
 
       <div class="personaliza">
         <label for="nomeshop">Nome do seu pet shop
@@ -647,19 +725,20 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <ul class="lista-marca">
         <li><svg width="20" height="20"><use href="#ok"/></svg>Sem logo? O app mostra as iniciais do nome, com cara de profissional.</li>
         <li><svg width="20" height="20"><use href="#ok"/></svg>A sua chave Pix vira QR Code na hora de receber.</li>
-        <li><svg width="20" height="20"><use href="#ok"/></svg>Seus horários, suas folgas e o seu preço por espécie e porte.</li>
+        <li><svg width="20" height="20"><use href="#ok"/></svg>Seus serviços, seus preços, seus horários e suas folgas.</li>
       </ul>
     </div>
 
     <figure class="vis revela" style="margin:0">
       <div class="cel" role="img" aria-label="Prévia do app com o nome e o logo do seu pet shop no topo">
         <div class="tela" aria-hidden="true">
-          <div class="cab destaque-cab">
-            <div class="mk"><span class="l"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span><small>Marcou. Levou. VaptPet!</small></div>
-            <div class="estab"><span class="en" id="prev-nome">Seu Pet Shop</span><span class="etile" id="prev-tile">SP</span></div>
+          <div class="cab2">
+            <span class="emarca destaque-marca"><span class="etile2" id="prev-tile">SP</span><span class="ename2" id="prev-nome">Seu Pet Shop</span></span>
+            <span class="vmk"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span>
           </div>
-          <div class="dia"><div><small>sábado, 28 de novembro</small><h3>Hoje</h3></div><span class="sinc">Sincronizado</span></div>
-          <div class="kpis"><div><b>5</b><small>atendimentos</small></div><div><b>1</b><small>em andamento</small></div><div><b>R$ 140</b><small>recebido</small></div></div>
+          <div class="dia2"><small>terça-feira, 1 de dezembro</small><span class="sinc">Sincronizado</span></div>
+          <h3 class="hoje">Hoje</h3>
+          <div class="kpis2"><div><small>Atendidos</small><b>2 de 5</b></div><div><small>Previsto</small><b>R$ 390</b></div><div><small>Recebido</small><b>R$ 140</b></div></div>
           <div class="ag s-atend"><span class="h">09:00</span><span class="p"><b>Mel · Poodle</b><small>Tosa na tesoura</small></span><span class="pill p-atend">Em atend.</span></div>
           <div class="ag s-check"><span class="h">10:00</span><span class="p"><b>Luna · SRD</b><small>Banho</small></span><span class="pill p-check">Check-in</span></div>
           <div class="ag s-conf"><span class="h">11:00</span><span class="p"><b>Bob · Golden</b><small>Banho + hidratação</small></span><span class="pill p-conf">Confirmado</span></div>
@@ -707,6 +786,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
 <!-- FICHA -->
 <section style="background:var(--branco)">
   <div class="wrap ficha-wrap">
+    <div class="coluna-ficha">
     <div class="ficha revela" role="img" aria-label="Exemplo de ficha do pet com alerta, tosa preferida, observações, vacinas e retorno">
       <div class="cabf"><span class="av" aria-hidden="true">🐶</span><div><b>Bob · Golden</b><small>Tutora: Carla · Grande · Pelagem longa</small></div></div>
       <div class="al">⚠ Reativo / pode morder</div>
@@ -714,6 +794,16 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <div class="it"><span class="r">Observações</span><b>Medroso com secador: usar velocidade baixa</b></div>
       <div class="it"><span class="r">Vacinas</span><div class="vac"><span>Polivalente em dia</span><span>Antirrábica em dia</span></div></div>
       <div class="it"><span class="r">Retorno</span><b>A cada 15 dias</b></div>
+    </div>
+    <div class="hist revela" role="img" aria-label="Exemplo da aba Histórico: última visita há 14 dias, 12 visitas com 1 falta, frequência de 15 dias e gasto médio de 92 reais">
+      <div class="ht"><b>Histórico do Bob</b><span class="novo">Novo</span></div>
+      <div class="hist-g" aria-hidden="true">
+        <div><small>Última visita</small><b>17/11</b><span>há 14 dias</span></div>
+        <div><small>Visitas</small><b>12</b><span>1 falta</span></div>
+        <div><small>Frequência</small><b>15 dias</b><span>entre visitas, em média</span></div>
+        <div><small>Gasto médio</small><b>R$ 92</b><span>R$ 1.104 no total</span></div>
+      </div>
+    </div>
     </div>
     <div class="revela">
       <span class="eyebrow">Ficha do pet</span>
@@ -723,7 +813,70 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>A tosa do jeitinho de sempre</b><span>Tosa preferida e observações salvas: qualquer dia, o mesmo capricho.</span></div></li>
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Cliente que volta sozinho</b><span>Agende com retorno a cada 7, 15 ou 30 dias e a agenda já fica preenchida.</span></div></li>
         <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Vacinas à vista</b><span>Validade da polivalente e da antirrábica direto na ficha.</span></div></li>
+        <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Histórico de cada pet <span class="novo">Novo</span></b><span>Última visita, frequência, gasto médio, faltas e todos os atendimentos anteriores, numa aba só.</span></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GESTÃO -->
+<section id="gestao" class="gestao-sec">
+  <div class="wrap">
+    <div class="center revela">
+      <span class="eyebrow">Gestão sem planilha <span class="novo">Novo</span></span>
+      <h2>Seu negócio em números. <em>Seus preços em minutos.</em></h2>
+      <p class="lead">O VaptPet agora mostra como o seu banho e tosa está indo e deixa você ajustar serviços e preços sozinho, direto no celular.</p>
+    </div>
+
+    <div class="gestao">
+      <div class="painel-mk revela" id="painel-mk">
+        <div class="pm-topo">
+          <b>Painel</b>
+          <div class="seg" role="group" aria-label="Período do painel (simulação)">
+            <button type="button" data-p="7" aria-pressed="false">7 dias</button>
+            <button type="button" data-p="30" aria-pressed="true">30 dias</button>
+            <button type="button" data-p="90" aria-pressed="false">90 dias</button>
+          </div>
+        </div>
+        <div class="pm-kpis" aria-live="polite">
+          <div class="pm-kpi"><small>Faturamento</small><strong data-k="fat">R$ 4.280</strong><span class="var bom" data-v="fat">▲ 12%</span></div>
+          <div class="pm-kpi"><small>Atendimentos</small><strong data-k="at">52</strong><span class="var bom" data-v="at">▲ 8%</span></div>
+          <div class="pm-kpi"><small>Ticket médio</small><strong data-k="tm">R$ 82</strong><span class="var bom" data-v="tm">▲ 4%</span></div>
+          <div class="pm-kpi"><small>Faltas</small><strong data-k="fa">3,8%</strong><span class="var bom" data-v="fa">▼ 2%</span></div>
+        </div>
+        <div class="pm-graf">
+          <div class="tt">Atendimentos por semana</div>
+          <div class="colunas" id="colunas" aria-hidden="true"></div>
+          <div class="eixo" id="eixo" aria-hidden="true"></div>
+        </div>
+        <div class="pm-barras" aria-label="Serviços mais vendidos">
+          <div class="tt" style="font-size:13px;font-weight:700">Serviços mais vendidos</div>
+          <div class="lin"><span>Banho</span><span class="tr"><i style="--w:100%;background:#00B4C5"></i></span><b>24</b></div>
+          <div class="lin"><span>Banho + tosa</span><span class="tr"><i style="--w:70%;background:#FF6B4A"></i></span><b>17</b></div>
+          <div class="lin"><span>Tosa higiênica</span><span class="tr"><i style="--w:42%;background:#0F2942"></i></span><b>10</b></div>
+          <div class="lin"><span>Hidratação</span><span class="tr"><i style="--w:25%;background:#7C5CBF"></i></span><b>6</b></div>
+        </div>
+        <p class="ilustr">Dados ilustrativos. Toque em 7, 30 ou 90 dias.</p>
+      </div>
+
+      <div class="lado">
+        <div class="serv-mk revela" role="img" aria-label="Exemplo da tela de serviços e preços: preço do banho por porte para cão, com opções de copiar do cão para o gato e reajustar todos os preços">
+          <div class="st"><b>Banho</b><span class="tabs-esp" aria-hidden="true"><span class="on">Cão</span><span>Gato</span></span></div>
+          <div class="precos" aria-hidden="true">
+            <div><small>Pequeno</small><b>R$ 55</b></div>
+            <div><small>Médio</small><b>R$ 65</b></div>
+            <div><small>Grande</small><b>R$ 85</b></div>
+            <div class="off"><small>Gigante</small><b>—</b></div>
+          </div>
+          <div class="acoes-mk" aria-hidden="true"><span>Copiar do cão para o gato</span><span class="cor">Reajustar todos +5%</span></div>
+        </div>
+        <ul class="checks revela" style="margin-top:4px">
+          <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Faturamento, atendimentos, ticket médio e faltas</b><span>Em 7, 30 ou 90 dias, sempre comparados com o período anterior.</span></div></li>
+          <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Saiba o que mais vende</b><span>Serviços campeões, formas de pagamento e atendimentos por espécie e porte.</span></div></li>
+          <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Tabela de preços do seu jeito</b><span>Preço por espécie e porte, porte que você não atende desligado e cópia do cão para o gato.</span></div></li>
+          <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Reajuste em um toque</b><span>Aumentou o xampu? Reajuste todos os preços de uma vez, em porcentagem.</span></div></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -740,10 +893,10 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <article class="rec revela"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Só horários livres</h3><p>Escolha o serviço e o app mostra os horários vagos dos próximos 14 dias, com a duração já somada.</p></article>
       <article class="rec revela"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8a2 2 0 0 1 2-2h9v10M14 9h4l3 4v3h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></div><h3>Loja, domicílio ou van</h3><p>Reserva o tempo de deslocamento antes de cada horário e abre o endereço no mapa.</p></article>
       <article class="rec revela"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div><h3>Retorno automático</h3><p>Cliente fiel a cada 7, 15 ou 30 dias? Agende uma vez e a recorrência faz o resto.</p></article>
-      <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Preço por espécie e porte</h3><p>Cão pequeno, cão grande, gato: cada um com o seu preço, sem fazer conta de cabeça.</p></article>
-      <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><h3>Pix na hora</h3><p>QR Code com o valor certo na tela. Também dinheiro e cartão, ou o valor dividido em duas formas.</p></article>
-      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Caixa sem planilha</h3><p>Quanto entrou e quanto falta receber no dia, na semana e no mês. Fecha o dia em um toque.</p></article>
-      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Folga é folga</h3><p>Bloqueie almoço, feriado ou férias e configure o horário de cada dia da semana.</p></article>
+      <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Serviços e preços</h3><p>Preço por espécie e porte, cópia do cão para o gato e reajuste geral em porcentagem.</p></article>
+      <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><h3>Pix na hora</h3><p>QR Code e Pix copia e cola com o valor certo. Também dinheiro e cartão, ou dividido em duas formas.</p></article>
+      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Caixa e painel</h3><p>Quanto entrou e quanto falta receber, fechamento do dia em um toque e indicadores do negócio.</p></article>
+      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Folga é folga</h3><p>Bloqueie um horário livre direto na agenda, ou o almoço, o feriado e as férias.</p></article>
     </div>
   </div>
 </section>
@@ -840,7 +993,7 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
       <details class="revela"><summary>Quanto tempo leva para começar?</summary><p>Fale com a gente no WhatsApp para entrar no piloto. Com o acesso liberado, você informa o nome do seu negócio e já pode agendar. Serviços, preços, horários, logo e chave Pix podem ser ajustados com calma depois.</p></details>
       <details class="revela"><summary>Posso colocar o nome e o logo do meu pet shop?</summary><p>Pode. Em “Seu estabelecimento” você informa o nome e envia o logo (PNG ou JPG). O app recorta e ajusta sozinho e mostra no topo da tela. Sem logo, aparecem as iniciais do nome.</p></details>
       <details class="revela"><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito.</p></details>
-      <details class="revela"><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Cada negócio só acessa os próprios dados, e o tratamento dos dados segue a LGPD.</p></details>
+      <details class="revela"><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. A conexão é protegida, a senha tem requisitos de segurança e cada negócio só acessa os próprios dados. O tratamento dos dados segue a LGPD.</p></details>
       <details class="revela"><summary>O que é o piloto?</summary><p>Estamos começando com profissionais de banho e tosa de Londrina e região. Quem participa usa o VaptPet no dia a dia, ajuda a definir as próximas funções e ganha 30 dias grátis, além de condições especiais para a assinatura anual. Para entrar, <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">responda à pesquisa</a> ou <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">chame a gente no WhatsApp</a>.</p></details>
     </div>
   </div>
@@ -1035,8 +1188,35 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
     var f=e.target.files&&e.target.files[0]; if(!f||!/^image\//.test(f.type))return;
     if(logoUrl)URL.revokeObjectURL(logoUrl);
     logoUrl=URL.createObjectURL(f);
-    pt.textContent=''; var im=new Image(); im.alt=''; im.src=logoUrl; pt.appendChild(im);
+    pt.textContent=''; pt.classList.add('com-logo'); var im=new Image(); im.alt=''; im.src=logoUrl; pt.appendChild(im);
   });
+
+  /* painel (simulação) */
+  var PER={
+    '7':{fat:['R$ 1.060','▲ 6%'],at:['13','▲ 8%'],tm:['R$ 82','▼ 2%',1],fa:['3,1%','▼ 1%'],col:[2,1,3,2,1,2,2],eixo:['ter','qua','qui','sex','sáb','dom','seg'],tit:'Atendimentos por dia',sv:[6,4,2,1]},
+    '30':{fat:['R$ 4.280','▲ 12%'],at:['52','▲ 8%'],tm:['R$ 82','▲ 4%'],fa:['3,8%','▼ 2%'],col:[10,12,11,13,6],eixo:['sem 1','sem 2','sem 3','sem 4','sem 5'],tit:'Atendimentos por semana',sv:[24,17,10,6]},
+    '90':{fat:['R$ 12.640','▲ 18%'],at:['154','▲ 15%'],tm:['R$ 82','▲ 3%'],fa:['4,2%','▲ 1%',1],col:[9,10,11,12,11,12,13,12,14,13,12,15,10],eixo:['set','out','nov'],tit:'Atendimentos por semana',sv:[71,48,26,15]}
+  };
+  var pm=$('painel-mk'), colunas=$('colunas'), eixo=$('eixo');
+  function painel(k){
+    var d=PER[k], mx=Math.max.apply(null,d.col);
+    ['fat','at','tm','fa'].forEach(function(c){
+      pm.querySelector('[data-k='+c+']').textContent=d[c][0];
+      var v=pm.querySelector('[data-v='+c+']'); v.textContent=d[c][1];
+      v.className='var '+(d[c][2]?'ruim':'bom');
+    });
+    colunas.innerHTML='';
+    d.col.forEach(function(n){var i=document.createElement('i');i.style.setProperty('--h',Math.round(n/mx*100)+'%');colunas.appendChild(i)});
+    eixo.innerHTML='';
+    d.eixo.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;eixo.appendChild(sp)});
+    pm.querySelector('.pm-graf .tt').textContent=d.tit;
+    var sv=d.sv, smx=Math.max.apply(null,sv);
+    pm.querySelectorAll('.pm-barras .lin').forEach(function(l,j){l.querySelector('b').textContent=sv[j];l.querySelector('.tr i').style.setProperty('--w',Math.round(sv[j]/smx*100)+'%')});
+    pm.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k?'true':'false')});
+    colunas.classList.remove('on'); void colunas.offsetWidth; requestAnimationFrame(function(){colunas.classList.add('on')});
+  }
+  pm.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){painel(b.dataset.p)})});
+  painel('30');
 
   /* indicação */
   var url='https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';
