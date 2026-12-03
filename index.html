@@ -545,8 +545,25 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
 .revela.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}h2 .riscado:after{transform:rotate(-2deg) scaleX(1)}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1717336383432759');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
+/></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -1310,6 +1327,14 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
     var ok=function(){$('copiado').textContent='Link copiado! Agora é só colar na conversa.'};
     var falha=function(){$('copiado').textContent=lnk};
     if(navigator.clipboard){navigator.clipboard.writeText(lnk).then(ok,falha)} else falha();
+  });
+  /* Meta Pixel: conversões do piloto */
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a,button'); if(!a||typeof fbq!=='function')return;
+    if(a.id==='compartilhar-zap'||a.id==='copiar'){fbq('trackCustom','Indicacao',{canal:a.id==='copiar'?'link':'whatsapp'});return}
+    var href=a.getAttribute('href')||'';
+    if(a.classList.contains('js-zap')){fbq('track','Lead',{content_name:'Piloto - WhatsApp'})}
+    else if(href.indexOf('forms.gle/')>-1){fbq('track','Lead',{content_name:'Piloto - Pesquisa'})}
   });
 })();
 </script>
