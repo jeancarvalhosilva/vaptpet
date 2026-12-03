@@ -545,6 +545,14 @@ footer .linha{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justi
 .revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .revela.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}h2 .riscado:after{transform:rotate(-2deg) scaleX(1)}}
+/* aviso de cookies */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:var(--marinho);color:#fff;border-radius:14px;padding:14px 16px;display:none;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(15,41,66,.25);font-size:14px;line-height:1.45}
+.cookies.on{display:flex}
+.cookies p{margin:0;flex:1}
+.cookies a{color:#7FE3EC}
+.cookies button{flex:0 0 auto;border:0;border-radius:999px;background:var(--coral);color:#fff;font:600 14px Inter,sans-serif;padding:9px 18px;cursor:pointer}
+.cookies button:hover{background:var(--coral-h)}
+body.com-barra .cookies{bottom:88px}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -1158,6 +1166,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     <nav aria-label="Rodapé">
       <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">WhatsApp (43) 99951-1143</a>
       <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">Pesquisa do piloto</a>
+      <a href="/privacidade/">Política de privacidade</a>
     </nav>
     </div>
     <div class="sociais" aria-label="Redes sociais">
@@ -1179,6 +1188,11 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 <div class="barra" id="barra">
   <a class="btn js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#zap"/></svg>Quero testar</a>
   <a class="btn btn-ghost" href="#piloto" aria-label="30 dias grátis no piloto"><svg width="20" height="20"><use href="#presente"/></svg></a>
+</div>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies e o Pixel da Meta para medir visitas e melhorar nossos anúncios. Saiba mais na <a href="/privacidade/">Política de privacidade</a>.</p>
+  <button type="button" id="cookies-ok">Entendi</button>
 </div>
 
 <script>
@@ -1329,6 +1343,12 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     var falha=function(){$('copiado').textContent=lnk};
     if(navigator.clipboard){navigator.clipboard.writeText(lnk).then(ok,falha)} else falha();
   });
+  /* aviso de cookies */
+  var ck=$('cookies'), visto=false;
+  try{visto=localStorage.getItem('vp-cookies')==='1'}catch(e){}
+  if(!visto)ck.classList.add('on');
+  $('cookies-ok').addEventListener('click',function(){ck.classList.remove('on');try{localStorage.setItem('vp-cookies','1')}catch(e){}});
+
   /* Meta Pixel: conversões do piloto */
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a,button'); if(!a||typeof fbq!=='function')return;
