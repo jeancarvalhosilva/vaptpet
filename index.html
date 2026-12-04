@@ -135,11 +135,15 @@ header.rolou{border-bottom-color:var(--borda)}
 
 /* topo do app (layout atual: pet shop à esquerda, VaptPet à direita) */
 .cab2{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.emarca{display:flex;align-items:center;gap:7px;min-width:0}
-.etile2{width:38px;height:38px;border-radius:9px;border:1px solid #B8E8ED;background:#E0F6F8;color:#005A63;display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:900;font-size:13px;flex:none;overflow:hidden}
+.emarca{display:flex;align-items:center;gap:7px;min-width:0;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:4px 6px 4px 4px;color:var(--cinza)}
+.etxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.esub{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:600;color:var(--turq-t);white-space:nowrap}
+.esub svg{width:10px;height:10px;flex:none}
+.emarca > svg{width:12px;height:12px;flex:none}
+.etile2{width:34px;height:34px;border-radius:9px;border:1px solid #B8E8ED;background:#E0F6F8;color:#005A63;display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:900;font-size:13px;flex:none;overflow:hidden}
 .etile2.com-logo{background:#fff;border-color:#E4E7EC}
 .etile2 img{width:100%;height:100%;object-fit:contain}
-.ename2{font-family:Nunito,sans-serif;font-weight:800;font-size:13.5px;line-height:1.15;color:var(--marinho);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:130px}
+.ename2{font-family:Nunito,sans-serif;font-weight:800;font-size:12.5px;line-height:1.15;color:var(--marinho);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:108px}
 .vmk{display:flex;align-items:center;gap:4px;flex:none}
 .vmk img{height:20px;width:auto}
 .vmk .brand{font-size:16px}
@@ -197,6 +201,32 @@ header.rolou{border-bottom-color:var(--borda)}
 .acoes-mk span.cor{background:#FFE9E3;color:#A8390B}
 @media (max-width:960px){.gestao{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.pm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.painel-mk{padding:16px}.pm-barras .lin{grid-template-columns:88px minmax(0,1fr) auto}}
+
+/* painel: clientes */
+.pm-cli{margin-top:18px;border-top:1px solid var(--borda);padding-top:16px}
+.pm-cli .tt{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pm-cli .tt span{color:var(--cinza);font-weight:500}
+.cli-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cli-tile{display:flex;flex-direction:column;gap:1px;padding:10px;border-radius:12px;background:var(--fundo);border:1px solid var(--borda);text-align:left;font:inherit;color:inherit;min-width:0}
+button.cli-tile{cursor:pointer}
+.cli-tile.alerta{background:#FDECEC;border-color:#F3C4BD;color:#9B1C1C}
+.cli-tile b{font-family:Nunito,sans-serif;font-size:22px;font-weight:900;line-height:1.1}
+.cli-tile span{font-size:12px;color:var(--cinza)}
+.cli-tile.alerta span{color:#9B1C1C}
+.cli-tile small{font-size:11.5px;color:var(--cinza)}
+.cli-tile u{font-size:12px;font-weight:700}
+.sumidos{margin-top:8px;border:1px solid var(--borda);border-radius:12px;overflow:hidden}
+.sumidos[hidden]{display:none}
+.sumidos div{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--borda)}
+.sumidos div span{color:var(--cinza);white-space:nowrap}
+.sumidos p{margin:0;padding:8px 12px;font-size:12px;color:var(--cinza);display:flex;align-items:center;gap:6px}
+.sumidos p svg{color:#15803D;flex:none}
+.cli-freq{font-size:13px;margin:10px 0 0}
+.cli-freq span{color:var(--cinza)}
+.esp-barra{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:10px}
+.esp-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;margin-top:6px}
+.esp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.esp-leg span{color:var(--cinza)}
 
 /* histórico */
 .coluna-ficha{display:flex;flex-direction:column;gap:14px;max-width:400px;width:100%;margin:0 auto}
@@ -577,6 +607,8 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="cfg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+  <symbol id="seguir" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
   <symbol id="seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="presente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3.5 8 4.2C5.7 4.9 7 8 12 8Zm0 0s1.5-4.5 4-3.8C18.3 4.9 17 8 12 8Z"/></g></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
@@ -627,10 +659,10 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     <figure class="vis" style="margin:0">
       <div class="flutua f1" aria-hidden="true"><span class="bolinha" style="background:#DCFCE7;color:#15803D"><svg width="20" height="20"><use href="#zap"/></svg></span><span><b>Tutor avisado</b><small>“O Fred já está prontinho!”</small></span></div>
       <div class="flutua f2" aria-hidden="true"><span class="bolinha" style="background:#E0F6F8;color:#00707B;font-weight:900;font-family:Nunito,sans-serif">Pix</span><span><b>R$ 85,00 recebido</b><small>QR Code na tela</small></span></div>
-      <div class="cel" role="img" aria-label="Tela Hoje do VaptPet com o nome do pet shop no topo e os atendimentos do dia por status">
+      <div class="cel" role="img" aria-label="Tela Hoje do VaptPet com o logo e o nome do pet shop no topo, botão Configurações e os atendimentos do dia por status">
         <div class="tela" aria-hidden="true">
           <div class="cab2">
-            <span class="emarca"><span class="etile2">EP</span><span class="ename2">Espaço Patinhas</span></span>
+            <span class="emarca"><span class="etile2">EP</span><span class="etxt"><span class="ename2">Espaço Patinhas</span><span class="esub"><svg aria-hidden="true"><use href="#cfg"/></svg>Configurações</span></span><svg aria-hidden="true"><use href="#seguir"/></svg></span>
             <span class="vmk"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span>
           </div>
           <div class="dia2"><small>terça-feira, 1 de dezembro · 09:40</small><span class="sinc">Sincronizado</span></div>
@@ -770,7 +802,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     <div class="revela">
       <span class="eyebrow" style="color:#7FE3EC">Com a cara do seu negócio</span>
       <h2>Não é “mais um app”. <em>É o app do seu pet shop.</em></h2>
-      <p class="lead">O logo e o nome do seu negócio ficam em destaque no topo do app, à esquerda, todos os dias. Faça o teste aqui:</p>
+      <p class="lead">O logo e o nome do seu negócio ficam em destaque no topo do app, à esquerda, todos os dias. Um toque neles abre as <b style="color:#fff">Configurações</b>: logo, chave Pix, horários e folgas. Faça o teste aqui:</p>
 
       <div class="personaliza">
         <label for="nomeshop">Nome do seu pet shop
@@ -799,7 +831,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
       <div class="cel" role="img" aria-label="Prévia do app com o nome e o logo do seu pet shop no topo">
         <div class="tela" aria-hidden="true">
           <div class="cab2">
-            <span class="emarca destaque-marca"><span class="etile2" id="prev-tile">SP</span><span class="ename2" id="prev-nome">Seu Pet Shop</span></span>
+            <span class="emarca destaque-marca"><span class="etile2" id="prev-tile">SP</span><span class="etxt"><span class="ename2" id="prev-nome">Seu Pet Shop</span><span class="esub"><svg aria-hidden="true"><use href="#cfg"/></svg>Configurações</span></span><svg aria-hidden="true"><use href="#seguir"/></svg></span>
             <span class="vmk"><img src="assets/simbolo.png" alt=""><span class="brand">Vapt<b>Pet</b></span></span>
           </div>
           <div class="dia2"><small>terça-feira, 1 de dezembro</small><span class="sinc">Sincronizado</span></div>
@@ -926,7 +958,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     <div class="center revela">
       <span class="eyebrow">Gestão sem planilha <span class="novo">Novo</span></span>
       <h2>Seu negócio em números. <em>Seus preços em minutos.</em></h2>
-      <p class="lead">O VaptPet agora mostra como o seu banho e tosa está indo e deixa você ajustar serviços e preços sozinho, direto no celular.</p>
+      <p class="lead">O VaptPet mostra como o seu banho e tosa está indo, quais clientes sumiram e deixa você ajustar serviços e preços sozinho, direto no celular.</p>
     </div>
 
     <div class="gestao">
@@ -951,6 +983,23 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
           <div class="eixo" id="eixo" aria-hidden="true"></div>
           <div class="detalhe-barra" id="detalhe-barra" aria-live="polite"></div>
         </div>
+        <div class="pm-cli">
+          <div class="tt">Clientes <span>cada pet conta como um cliente</span></div>
+          <div class="cli-tiles">
+            <div class="cli-tile"><b>38</b><span>ativos</span><small>em 60 dias</small></div>
+            <div class="cli-tile"><b data-c="nv">9</b><span>novos</span><small class="var bom" data-c="nvv">▲ 3</small></div>
+            <button type="button" class="cli-tile alerta" id="ver-sumidos" aria-expanded="false" aria-controls="lista-sumidos"><b>3</b><span>sumidos</span><u>Ver quem</u></button>
+          </div>
+          <div class="sumidos" id="lista-sumidos" hidden>
+            <div><b>Thor <span style="font-weight:400">· Ana</span></b><span>há 74 dias</span></div>
+            <div><b>Mel <span style="font-weight:400">· Carla</span></b><span>há 68 dias</span></div>
+            <div><b>Luna <span style="font-weight:400">· Paulo</span></b><span>há 63 dias</span></div>
+            <p><svg width="14" height="14"><use href="#zap"/></svg>Toque para abrir a ficha e chamar o tutor no WhatsApp.</p>
+          </div>
+          <p class="cli-freq"><b data-c="vpp">1,4</b> visitas por pet no período <span>· volta a cada 18 dias em média</span></p>
+          <div class="esp-barra" aria-hidden="true"><span style="flex:78;background:#00B4C5"></span><span style="flex:22;background:#FF6B4A"></span></div>
+          <div class="esp-leg"><b><i style="background:#00B4C5"></i>Cães</b><span>30 ativos · 78%</span><b><i style="background:#FF6B4A"></i>Gatos</b><span>8 ativos · 22%</span></div>
+        </div>
         <div class="pm-barras" aria-label="Serviços mais vendidos">
           <div class="tt" style="font-size:13px;font-weight:700">Serviços mais vendidos</div>
           <div class="lin"><span>Banho</span><span class="tr"><i style="--w:100%;background:#00B4C5"></i></span><b>24</b></div>
@@ -958,7 +1007,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
           <div class="lin"><span>Tosa higiênica</span><span class="tr"><i style="--w:42%;background:#0F2942"></i></span><b>10</b></div>
           <div class="lin"><span>Hidratação</span><span class="tr"><i style="--w:25%;background:#7C5CBF"></i></span><b>6</b></div>
         </div>
-        <p class="ilustr">Dados ilustrativos. Troque o período e toque nas barras para ver o detalhe.</p>
+        <p class="ilustr">Dados ilustrativos. Troque o período, toque nas barras e em “sumidos” para ver o detalhe.</p>
       </div>
 
       <div class="lado">
@@ -974,6 +1023,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
         </div>
         <ul class="checks revela" style="margin-top:4px">
           <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Faturamento, atendimentos, ticket médio e faltas</b><span>Em 7, 30 ou 90 dias, sempre comparados com o período anterior.</span></div></li>
+          <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Traga de volta quem sumiu <span class="novo">Novo</span></b><span>Clientes ativos, novos e os que não aparecem há mais de 60 dias. Um toque abre a ficha para chamar o tutor no WhatsApp.</span></div></li>
           <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Saiba o que mais vende</b><span>Serviços campeões, formas de pagamento e atendimentos por espécie e porte.</span></div></li>
           <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Tabela de preços do seu jeito</b><span>Preço por espécie e porte, porte que você não atende desligado e cópia do cão para o gato.</span></div></li>
           <li><svg width="22" height="22"><use href="#ok"/></svg><div><b>Reajuste em um toque</b><span>Aumentou o xampu? Reajuste todos os preços de uma vez, em porcentagem.</span></div></li>
@@ -997,7 +1047,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
       <article class="rec revela"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div><h3>Retorno automático</h3><p>Cliente fiel a cada 7, 15 ou 30 dias? Agende uma vez e a recorrência faz o resto.</p></article>
       <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Serviços e preços</h3><p>Preço por espécie e porte, cópia do cão para o gato e reajuste geral em porcentagem.</p></article>
       <article class="rec revela"><div class="ico coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><h3>Pix na hora</h3><p>QR Code e Pix copia e cola com o valor certo. Também dinheiro e cartão, ou dividido em duas formas.</p></article>
-      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Caixa e painel</h3><p>Quanto entrou e quanto falta receber, fechamento do dia em um toque e indicadores do negócio.</p></article>
+      <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Caixa e painel</h3><p>Quanto entrou e quanto falta receber, fechamento do dia em um toque, indicadores do negócio e clientes que sumiram.</p></article>
       <article class="rec revela"><div class="ico marinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Folga é folga</h3><p>Bloqueie um horário livre direto na agenda, ou o almoço, o feriado e as férias.</p></article>
     </div>
   </div>
@@ -1093,7 +1143,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
       <details class="revela"><summary>Preciso baixar algum aplicativo?</summary><p>Não. O VaptPet abre no navegador do celular. Se preferir, adicione à tela inicial e ele passa a abrir como um aplicativo, sem passar pela loja.</p></details>
       <details class="revela"><summary>Funciona no meu celular?</summary><p>Funciona em celulares Android e iPhone com navegador atualizado, e também no computador ou tablet.</p></details>
       <details class="revela"><summary>Quanto tempo leva para começar?</summary><p>Fale com a gente no WhatsApp para entrar no piloto. Com o acesso liberado, você informa o nome do seu negócio e já pode agendar. Serviços, preços, horários, logo e chave Pix podem ser ajustados com calma depois.</p></details>
-      <details class="revela"><summary>Posso colocar o nome e o logo do meu pet shop?</summary><p>Pode. Em “Seu estabelecimento” você informa o nome e envia o logo (PNG ou JPG). O app recorta e ajusta sozinho e mostra no topo da tela. Sem logo, aparecem as iniciais do nome.</p></details>
+      <details class="revela"><summary>Posso colocar o nome e o logo do meu pet shop?</summary><p>Pode. Toque no nome do seu negócio no topo da tela Hoje para abrir as Configurações: ali você informa o nome e envia o logo (PNG ou JPG). O app recorta e ajusta sozinho e mostra no topo da tela. Sem logo, aparecem as iniciais do nome.</p></details>
       <details class="revela"><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito. Na confirmação, a mensagem já leva o link para o tutor adicionar o horário à agenda do celular dele.</p></details>
       <details class="revela"><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. A conexão é protegida, a senha tem requisitos de segurança e cada negócio só acessa os próprios dados. O tratamento dos dados segue a LGPD.</p></details>
       <details class="revela"><summary>O que é o piloto?</summary><p>Estamos começando com um grupo de profissionais de banho e tosa. Quem participa usa o VaptPet no dia a dia, ajuda a definir as próximas funções e ganha 30 dias grátis, além de condições especiais para a assinatura anual. Para entrar, <a href="https://forms.gle/SfnMGTae2GZNxTL28" target="_blank" rel="noopener">responda à pesquisa</a> ou <a class="js-zap" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20fazer%20um%20teste%20no%20meu%20neg%C3%B3cio%20de%20banho%20e%20tosa." target="_blank" rel="noopener">chame a gente no WhatsApp</a>.</p></details>
@@ -1301,9 +1351,9 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 
   /* painel (simulação) */
   var PER={
-    '7':{fat:['R$ 1.060','▲ 6%'],at:['13','▲ 8%'],tm:['R$ 82','▼ 2%',1],fa:['3,1%','▼ 1%'],col:[2,1,3,2,1,2,2],eixo:['ter','qua','qui','sex','sáb','dom','seg'],lab:['Terça','Quarta','Quinta','Sexta','Sábado','Domingo','Segunda'],tit:'Atendimentos por dia',sv:[6,4,2,1]},
-    '30':{fat:['R$ 4.280','▲ 12%'],at:['52','▲ 8%'],tm:['R$ 82','▲ 4%'],fa:['3,8%','▼ 2%'],col:[10,12,11,13,6],eixo:['sem 1','sem 2','sem 3','sem 4','sem 5'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5'],tit:'Atendimentos por semana',sv:[24,17,10,6]},
-    '90':{fat:['R$ 12.640','▲ 18%'],at:['154','▲ 15%'],tm:['R$ 82','▲ 3%'],fa:['4,2%','▲ 1%',1],col:[9,10,11,12,11,12,13,12,14,13,12,15,10],eixo:['set','out','nov'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5','Semana 6','Semana 7','Semana 8','Semana 9','Semana 10','Semana 11','Semana 12','Semana 13'],tit:'Atendimentos por semana',sv:[71,48,26,15]}
+    '7':{fat:['R$ 1.060','▲ 6%'],at:['13','▲ 8%'],tm:['R$ 82','▼ 2%',1],fa:['3,1%','▼ 1%'],col:[2,1,3,2,1,2,2],eixo:['ter','qua','qui','sex','sáb','dom','seg'],lab:['Terça','Quarta','Quinta','Sexta','Sábado','Domingo','Segunda'],tit:'Atendimentos por dia',sv:[6,4,2,1],nv:['2','▲ 1'],vpp:'1,1'},
+    '30':{fat:['R$ 4.280','▲ 12%'],at:['52','▲ 8%'],tm:['R$ 82','▲ 4%'],fa:['3,8%','▼ 2%'],col:[10,12,11,13,6],eixo:['sem 1','sem 2','sem 3','sem 4','sem 5'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5'],tit:'Atendimentos por semana',sv:[24,17,10,6],nv:['9','▲ 3'],vpp:'1,4'},
+    '90':{fat:['R$ 12.640','▲ 18%'],at:['154','▲ 15%'],tm:['R$ 82','▲ 3%'],fa:['4,2%','▲ 1%',1],col:[9,10,11,12,11,12,13,12,14,13,12,15,10],eixo:['set','out','nov'],lab:['Semana 1','Semana 2','Semana 3','Semana 4','Semana 5','Semana 6','Semana 7','Semana 8','Semana 9','Semana 10','Semana 11','Semana 12','Semana 13'],tit:'Atendimentos por semana',sv:[71,48,26,15],nv:['21','▲ 6'],vpp:'3,1'}
   };
   var pm=$('painel-mk'), colunas=$('colunas'), eixo=$('eixo');
   function painel(k){
@@ -1324,6 +1374,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     eixo.innerHTML='';
     d.eixo.forEach(function(t){var sp=document.createElement('span');sp.textContent=t;eixo.appendChild(sp)});
     pm.querySelector('.pm-graf .tt').textContent=d.tit;
+    pm.querySelector('[data-c=nv]').textContent=d.nv[0]; pm.querySelector('[data-c=nvv]').textContent=d.nv[1]; pm.querySelector('[data-c=vpp]').textContent=d.vpp;
     var sv=d.sv, smx=Math.max.apply(null,sv);
     pm.querySelectorAll('.pm-barras .lin').forEach(function(l,j){l.querySelector('b').textContent=sv[j];l.querySelector('.tr i').style.setProperty('--w',Math.round(sv[j]/smx*100)+'%')});
     pm.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k?'true':'false')});
@@ -1331,6 +1382,8 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
   }
   pm.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){painel(b.dataset.p)})});
   painel('30');
+  var vs=$('ver-sumidos'), ls=$('lista-sumidos');
+  vs.addEventListener('click',function(){var ab=ls.hidden; ls.hidden=!ab; vs.setAttribute('aria-expanded',ab?'true':'false'); vs.querySelector('u').textContent=ab?'Ocultar':'Ver quem'});
 
   /* indicação */
   var url='https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';
