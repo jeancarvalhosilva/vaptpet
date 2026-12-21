@@ -56,48 +56,50 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 
 <header class="topo" id="topo"><div class="wrap">
   <a class="marca" href="#" aria-label="VaptPet, início"><img src="assets/simbolo.png" alt="" width="40" height="30"><span>Vapt<b>Pet</b></span></a>
-  <nav aria-label="Principal"><a href="#em-acao">Em ação</a><a href="#solucoes">O que resolve</a><a href="#funcoes">Funções</a><a href="#comecar">30 dias grátis</a><a href="#faq">Dúvidas</a><a class="btn btn-p js-zap" data-origem="Topo" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">Quero ver</a></nav>
+  <nav aria-label="Principal"><a href="#em-acao">Em ação</a><a href="#solucoes">O que resolve</a><a href="#painel">Painel</a><a href="#funcoes">Funções</a><a href="#comecar">30 dias grátis</a><a href="#faq">Dúvidas</a><a class="btn btn-p js-zap" data-origem="Topo" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">Quero ver</a></nav>
 </div></header>
 
 <main>
 <!-- HERO: foto real + avisos em vidro animados com Motion (assets/site.js). O HTML já é o quadro final. -->
 <style>
-.hero{position:relative;margin-top:-72px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(900px,100svh);overflow:hidden}
-.hero-t{align-self:center;padding:120px clamp(28px,3vw,56px) 72px max(var(--lado),calc((100vw - 1200px)/2 + var(--lado)))}
-.hero h1{font-size:clamp(38px,4.15vw,66px);line-height:1.05}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding-block:clamp(40px,5vw,72px) clamp(24px,3vw,48px)}
+.hero h1{font-size:clamp(38px,4.6vw,66px);line-height:1.05}
 .hero h1 span{display:block}
 .hero .lead{margin-top:26px;max-width:25em}
-.hero .acoes{margin-top:40px}
-.hero-f{position:relative}
-.hero-f .moldura{position:absolute;inset:0;overflow:hidden;border-radius:0 0 0 44px;background:#C9CDD1}
-.hero-f img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:46% 50%}
+.hero .acoes{margin-top:40px;gap:14px}
+.hero-f{position:relative;width:min(430px,100%);height:min(720px,calc(100svh - 150px));min-height:560px;justify-self:center}
+.hero-f .moldura{position:absolute;inset:0;overflow:hidden;border-radius:28px;background:#C9CDD1}
+.hero-f img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:50% 50%}
 .av1,.av2,.av3,.av0{position:absolute;z-index:2}
-.av1{left:-56px;top:19%;width:min(390px,66%);padding:20px 22px 16px;font-size:20px;line-height:1.55}
+.av1{left:-64px;top:44px;width:350px;padding:18px 20px 14px;font-size:19px;line-height:1.55}
 .av1 i{font-style:normal;font-weight:700;display:inline-block;border-radius:8px;padding:0 .3em;background:#FBE3A8}
 .av1 small{display:block;margin-top:6px;font-size:14px;color:#33475A}
-.av2{left:calc(min(390px,66%) - 210px);top:calc(19% + 158px);padding:12px 20px;font-size:17px;font-weight:600}
-.av3{right:clamp(18px,3vw,44px);bottom:clamp(28px,6vh,64px);width:290px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;font-size:15px;color:#33475A}
+.av2{left:20px;top:194px;padding:12px 20px;font-size:17px;font-weight:600}
+.av3{right:-44px;bottom:44px;width:282px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;font-size:15px;color:#33475A}
 .av3 b{font-size:38px;line-height:1.05;letter-spacing:-.04em;color:var(--tinta);grid-column:1;font-feature-settings:"tnum"}
 .av3 em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;font-size:16px;background:#15803D;color:#fff;border-radius:12px;padding:10px 14px}
-.av0{left:clamp(18px,3vw,44px);bottom:clamp(28px,6vh,64px);padding:15px 26px;font-weight:700;font-size:18px;opacity:0}
+.av0{left:50%;translate:-50% 0;bottom:44px;padding:16px 28px;font-weight:700;font-size:19px;white-space:nowrap;opacity:0}
 .av0::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0}
 .av0.toque::after{animation:toque .6s ease-out}
-.hero .pausa{position:absolute;right:20px;top:92px;z-index:3}
+.hero .pausa{position:absolute;right:16px;top:16px;z-index:3}
+@media(max-width:1180px) and (min-width:861px){.av1{left:-34px;width:320px;font-size:18px}.av3{right:-20px}}
 @media(max-width:860px){
-.hero{grid-template-columns:minmax(0,1fr);margin-top:-64px;min-height:0}
-.hero-t{padding:96px var(--lado) 40px}.hero .lead{margin-top:18px}.hero .acoes{margin-top:28px}
-.hero-f{height:min(580px,145vw);margin-left:var(--lado)}.hero-f .moldura{border-radius:32px 0 0 32px}.hero-f img{object-position:52% 50%}
-.av1{left:-8px;top:22px;width:min(330px,88%);font-size:18px;padding:15px 18px 12px}.av2{left:16px;top:150px;font-size:16px}
-.av3{right:16px;bottom:20px;width:262px}.av0{left:16px;bottom:88px}.hero .pausa{right:auto;left:16px;top:auto;bottom:22px}}
+.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:28px 0;gap:44px}
+.hero .lead{margin-top:18px}.hero .acoes{margin-top:28px}
+.hero-f{width:100%;max-width:430px;height:530px;min-height:0}.hero-f .moldura{border-radius:24px}
+.av1{left:14px;right:14px;top:16px;width:auto;font-size:18px;padding:15px 18px 12px}.av2{left:14px;top:142px;font-size:16px}
+.av3{right:14px;bottom:16px;width:262px}.av0{bottom:22px}.hero .pausa{right:auto;left:14px;top:auto;bottom:16px}}
+@media(max-width:520px){.hero .acoes .btn{width:100%}}
 </style>
 <section class="hero" id="hero">
+  <div class="wrap">
   <div class="hero-t">
     <h1><span>Seu banho e tosa no celular.</span> <span>O tutor avisado sem você digitar.</span></h1>
     <p class="lead">Agenda, WhatsApp, Pix e caixa em um app feito só para banho e tosa.</p>
-    <div class="acoes"><a class="btn js-zap" data-origem="Hero" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="fio-link" href="#comecar">Testar 30 dias grátis</a></div>
+    <div class="acoes"><a class="btn js-zap" data-origem="Hero" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="btn btn-2" href="#comecar">Testar 30 dias grátis</a></div>
   </div>
   <div class="hero-f" id="palco0">
-    <div class="moldura"><img src="assets/fotos/banho-1600.webp" srcset="assets/fotos/banho-900.webp 900w, assets/fotos/banho-1600.webp 1600w" sizes="(max-width:860px) 100vw, 55vw" width="1600" height="1543" fetchpriority="high" alt="Groomer de luvas lava um cachorro de pelo cacheado, coberto de shampoo, na banheira do banho e tosa"></div>
+    <div class="moldura"><img src="assets/fotos/banho-1600.webp" srcset="assets/fotos/banho-900.webp 900w, assets/fotos/banho-1600.webp 1600w" sizes="(max-width:860px) 200vw, 900px" width="1600" height="1543" fetchpriority="high" alt="Groomer de luvas lava um cachorro de pelo cacheado, coberto de shampoo, na banheira do banho e tosa"></div>
     <div role="img" aria-label="Exemplo: o tutor recebe no WhatsApp o aviso de que a Farofa está pronta, responde, e o Pix de 85 reais é pago">
       <span class="vidro av0" aria-hidden="true">Banho pronto</span>
       <div class="vidro av1" aria-hidden="true">Oi, <i>Vera</i>! A <i>Farofa</i> já está <i>prontinha</i> e cheirosa.<small>Enviada pelo seu WhatsApp</small></div>
@@ -106,7 +108,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
     </div>
     <button type="button" class="pausa vidro" aria-pressed="false" aria-label="Pausar animação da abertura"><svg class="p" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg><svg class="t" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
   </div>
-</section>
+</div></section>
 
 <!-- EM AÇÃO: duas animações em CSS, comandadas por data-p (assets/site.js); não são telas do app -->
 <style>
@@ -223,6 +225,56 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
   <div class="acoes" style="margin-top:20px"><a class="btn js-zap" data-origem="Como funciona" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a></div>
 </div></section>
 
+<!-- PAINEL: números de exemplo; mostra o que o painel responde, não a tela do app -->
+<style>
+.pn .cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);align-items:end}
+.pn-f{position:relative;overflow:hidden;border-radius:28px;background:var(--mergulho);margin-top:clamp(40px,5vw,68px);padding:clamp(16px,4vw,56px)}
+.pn-f::before,.pn-f::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.pn-f::before{width:520px;height:420px;right:-90px;top:-130px;background:var(--turq);opacity:.6}.pn-f::after{width:420px;height:340px;left:-110px;bottom:-150px;background:var(--coral);opacity:.4}
+.pn-v{position:relative;z-index:1;padding:clamp(20px,3.2vw,44px)}
+.pn-v :focus-visible{outline-color:#fff}
+.per{display:inline-grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.12);border-radius:14px;padding:4px}
+.per button{min-height:44px;padding:0 20px;border:0;border-radius:11px;background:none;color:#fff;font:600 16px var(--sans);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.per [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.kpi{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:28px clamp(20px,4vw,56px);margin-top:clamp(28px,3vw,42px)}
+.kpi dt{font-size:16px;color:#D3E0EA}
+.kpi dd{font-size:clamp(34px,4.2vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.kpi dd+dd{font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:#BFF0D0;white-space:normal;margin-top:6px}
+.gx{margin-top:clamp(32px,4vw,56px)}
+.gx h3{color:#fff;font-size:18px}
+.gx .det{color:#D3E0EA;font-size:16px;min-height:1.6em}
+.bars{display:flex;align-items:stretch;gap:clamp(3px,1.2vw,16px);height:210px;margin-top:18px;border-bottom:1px solid rgba(255,255,255,.35)}
+.bars button{flex:1;display:flex;align-items:flex-end;justify-content:center;border:0;background:none;padding:0;cursor:pointer}
+.bars i{display:block;width:100%;max-width:64px;border-radius:5px 5px 0 0;background:#5FB4C6;transform-origin:50% 100%;transition:background .2s}
+.bars button:hover i{background:#A4E6EE}.bars [aria-pressed=true] i{background:#fff}
+.eixo{display:flex;gap:clamp(3px,1.2vw,16px);margin-top:9px;font-size:14px;color:#D3E0EA}
+.eixo span{flex:1;text-align:center;white-space:nowrap}
+.pn-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,60px)}
+.pn-l p{color:var(--cinza);margin-top:4px}
+.pn .ex2{color:var(--cinza);font-size:15px;margin-top:14px}
+@media(max-width:860px){.pn .cab{grid-template-columns:minmax(0,1fr)}.pn-l{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:620px){.pn-f{border-radius:24px;padding:14px}.per{display:grid}.per button{padding:0 8px}.kpi{grid-template-columns:1fr 1fr;gap:26px 18px}.kpi>div:first-child{grid-column:1/-1}.kpi>div:first-child dd:nth-of-type(1){font-size:48px}.bars{height:170px}}
+</style>
+<section class="secao pn" id="painel"><div class="wrap">
+  <div class="cab"><h2>Os números do seu negócio, sem planilha.</h2><p class="lead">O painel responde o que todo dono quer saber: quanto entrou, quantos pets passaram e se está melhor que antes.</p></div>
+  <div class="pn-f"><div class="vidro escuro pn-v" id="pn">
+    <div class="per" role="group" aria-label="Período"><button type="button" data-per="7" aria-pressed="true">7 dias</button><button type="button" data-per="30" aria-pressed="false">30 dias</button><button type="button" data-per="90" aria-pressed="false">90 dias</button></div>
+    <dl class="kpi">
+      <div><dt>Faturamento</dt><dd id="k-fat">R$ 4.760</dd><dd id="k-fat2">12% a mais que nos 7 dias anteriores</dd></div>
+      <div><dt>Ticket médio</dt><dd id="k-tic">R$ 85</dd><dd id="k-tic2">Era R$ 81</dd></div>
+      <div><dt>Faltas</dt><dd id="k-fal">3%</dd><dd id="k-fal2">Eram 6%</dd></div>
+    </dl>
+    <div class="gx"><h3 id="g-tit">56 atendimentos, por dia</h3><p class="det" id="g-det" aria-live="polite">Sábado: 14 pets, R$ 1.190</p>
+      <div class="bars" id="bars" role="group" aria-labelledby="g-tit"></div><div class="eixo" id="eixo" aria-hidden="true"></div></div>
+  </div></div>
+  <p class="ex2">Números de exemplo. Toque em uma barra para ver o detalhe, como no app.</p>
+  <div class="pn-l">
+    <div><h3>O que mais vende</h3><p>Os serviços mais pedidos e as formas de pagamento preferidas.</p></div>
+    <div><h3>Quem está com você</h3><p>Clientes ativos, novos e os que pararam de vir.</p></div>
+    <div><h3>Se está crescendo</h3><p>Cada número comparado com o período anterior.</p></div>
+  </div>
+</div></section>
+
 <!-- SIMPLES + FUNÇÕES -->
 <style>
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
@@ -235,7 +287,7 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 @media(max-width:860px){.nums,.fs{grid-template-columns:1fr 1fr}}
 @media(max-width:460px){.fs{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
-<section class="secao" id="funcoes"><div class="wrap">
+<section class="secao" id="funcoes" style="padding-top:0"><div class="wrap">
   <h2>Simples para usar com a mão molhada.</h2>
   <p class="lead" style="margin-top:18px">Sistema genérico pede RG, profissão e data de nascimento do tutor. No VaptPet, bastam tutor, WhatsApp e pet para agendar.</p>
   <ul class="nums"><li><b>3 campos</b><span>para cadastrar tutor e pet</span></li><li><b>1 toque</b><span>para cada etapa do atendimento</span></li><li><b>6 etapas</b><span>do agendamento à entrega</span></li><li><b>0 papel</b><span>agenda, ficha e caixa no celular</span></li></ul>
