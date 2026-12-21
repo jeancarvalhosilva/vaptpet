@@ -363,13 +363,15 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 .com :focus-visible{outline-color:#fff}
 .com h2{color:#fff;max-width:12em}
 .com .lead{color:#E3EAEF;margin-top:22px}
-.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px);padding:clamp(28px,3vw,42px);counter-reset:p}
-.passos li{counter-increment:p}
-.passos li::before{content:counter(p);display:block;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.04em;color:#7FE3EC;margin-bottom:18px}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px);padding:clamp(28px,3vw,42px)}
+.passos li{position:relative}
+.passos .n{justify-self:start;width:max-content;display:block;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.04em;color:#7FE3EC;margin-bottom:18px}
 .passos h3{color:#fff;margin-bottom:4px}
+.passos .fio{display:none;position:absolute;border-radius:2px;background:rgba(127,227,236,.45)}
+@media(min-width:861px){.passos .fio{display:block;left:40px;right:calc(-1*clamp(20px,3vw,40px) + 26px);top:20px;height:2px;transform-origin:0 50%}}
 .com .acoes{margin-top:44px}
 @media(max-width:860px){.passos{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.passos{grid-template-columns:minmax(0,1fr);gap:24px}.passos li{display:grid;grid-template-columns:44px 1fr}.passos li::before{font-size:32px;margin:0}}
+@media(max-width:520px){.passos{grid-template-columns:minmax(0,1fr);gap:24px}.passos li{display:grid;grid-template-columns:44px 1fr}.passos .n{font-size:32px;margin:0}.passos .fio{display:block;left:9px;top:42px;bottom:-16px;width:2px;transform-origin:50% 0}}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,60px)}
 .seg dt{font-weight:700;font-size:19px;letter-spacing:-.01em}.seg dd{color:var(--cinza);margin-top:4px}
 @media(max-width:860px){.seg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.seg{grid-template-columns:minmax(0,1fr);gap:22px}}
@@ -378,10 +380,10 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
   <h2>30 dias grátis, sem cartão. E condição de lançamento para quem começa agora.</h2>
   <p class="lead">Use no seu dia a dia sem pagar nada. A condição especial na assinatura vale só para os primeiros clientes.</p>
   <ol class="passos vidro escuro">
-    <li><div><h3>Chame no WhatsApp</h3>Conte como é o seu banho e tosa.</div></li>
-    <li><div><h3>Veja funcionando</h3>A gente mostra o app no seu celular.</div></li>
-    <li><div><h3>Use 30 dias grátis</h3>Com a cara do seu negócio.</div></li>
-    <li><div><h3>Garanta a condição</h3>Gostou? A condição especial é sua.</div></li>
+    <li><b class="n">1</b><i class="fio" aria-hidden="true"></i><div><h3>Chame no WhatsApp</h3>Conte como é o seu banho e tosa.</div></li>
+    <li><b class="n">2</b><i class="fio" aria-hidden="true"></i><div><h3>Veja funcionando</h3>A gente mostra o app no seu celular.</div></li>
+    <li><b class="n">3</b><i class="fio" aria-hidden="true"></i><div><h3>Use 30 dias grátis</h3>Com a cara do seu negócio.</div></li>
+    <li><b class="n">4</b><div><h3>Garanta a condição</h3>Gostou? A condição especial é sua.</div></li>
   </ol>
   <div class="acoes"><a class="btn js-zap" data-origem="Lançamento" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Garantir no WhatsApp</a><a class="fio-link js-zap" data-origem="Lançamento - número" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">(43) 99951-1143</a></div>
 </div></section>

@@ -66,7 +66,7 @@
     [['.hero-f img',26],['.c1 img',22],['.com>img',46]].forEach(function(p){var e=q(p[0]);M.scroll(M.animate(e,{y:[-p[1],p[1]]},{ease:'linear'}),{target:e.parentNode,offset:['start end','end start']})});
 
     /* blocos entram em sequência; só o que ainda não foi visto */
-    [['.lista>li',''],['.pn-l>div','.pn-l'],['.fs>div','.fs'],['.passos li','.passos'],['.seg>div','.seg'],['.faq details','.faq']].forEach(function(g){
+    [['.lista>li',''],['.pn-l>div','.pn-l'],['.fs>div','.fs'],['.seg>div','.seg'],['.faq details','.faq']].forEach(function(g){
       var its=qs(g[0]).filter(function(e){return e.getBoundingClientRect().top>innerHeight});if(!its.length)return;
       its.forEach(function(e){e.style.opacity=0});
       var mostra=function(l){M.animate(l,{opacity:[0,1],y:[26,0]},{type:'spring',stiffness:120,damping:20,delay:M.stagger(.08)})};
@@ -97,6 +97,20 @@
         else if(p.foi&&(r.bottom<-60||r.top>innerHeight+60)){p.foi=false;p.c.forEach(function(k){k.complete&&k.complete()});p.e.style.visibility='hidden';p.e.closest('li').classList.add('espera')}
       })}
     addEventListener('scroll',function(){if(!armado){armado=true;requestAnimationFrame(encena)}},{passive:true});addEventListener('resize',encena);encena();
+
+    /* 30 dias: um passo de cada vez, sempre na ordem; o fio leva ao próximo e o último chama o botão */
+    var fila=0,vez=0,passo=[];
+    if(q('.passos').getBoundingClientRect().top>=innerHeight)qs('.passos li').forEach(function(li,k){
+      var n=q('.n',li),tx=q('div',li),fio=q('.fio',li);n.style.opacity=tx.style.opacity=0;if(fio)fio.style.transform=getComputedStyle(fio).width==='2px'?'scaleY(0)':'scaleX(0)';
+      passo[k]=function(){
+        var ag=performance.now(),ini=Math.max(ag,fila),d=(ini-ag)/1000;fila=ini+650;
+        M.animate(n,{opacity:[0,1],scale:[.3,1]},{type:'spring',stiffness:300,damping:15,delay:d});
+        M.animate(tx,{opacity:[0,1],x:[26,0]},{type:'spring',stiffness:150,damping:21,delay:d+.12});
+        if(fio)M.animate(fio,getComputedStyle(fio).width==='2px'?{scaleY:[0,1]}:{scaleX:[0,1]},{duration:.45,ease:'easeInOut',delay:d+.35});
+        if(k===3)M.animate('#comecar .btn',{scale:[1,1.05,1]},{duration:.6,delay:d+.9});
+      };
+      M.inView(li,function(){while(vez<=k)passo[vez++]()},{amount:.45});
+    });
 
     /* "mão molhada": gotas pingam do título e cada número encena o que promete, uma vez */
     M.inView('.molhada',function(){qs('.molhada i').forEach(function(g,k){M.animate(g,{opacity:[0,1,1,0],y:[0,4,64,70],scale:[.3,1,1,.5]},{duration:1.25,delay:.35+k*.42,times:[0,.35,.9,1],ease:['easeOut','easeIn','linear']})})},{amount:1});
