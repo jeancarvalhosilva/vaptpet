@@ -4,9 +4,9 @@
   var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, raiz=document.documentElement;
 
   /* barra do celular e voltar ao topo */
-  var topo=$('topo'),barra=$('barra'),her=$('hero'),btn=her.querySelector('.btn'),tb=$('topo-btn'),tp=$('topo-prog'),marcado=false;
+  var acoes=[].slice.call(document.querySelectorAll('main .btn.js-zap')),topo=$('topo'),barra=$('barra'),her=$('hero'),btn=her.querySelector('.btn'),tb=$('topo-btn'),tp=$('topo-prog'),marcado=false;
   function rolar(){
-    marcado=false;var y=scrollY,max=raiz.scrollHeight-innerHeight,on=btn.getBoundingClientRect().bottom<0&&y<max-280;
+    marcado=false;var y=scrollY,max=raiz.scrollHeight-innerHeight,on=btn.getBoundingClientRect().bottom<0&&y<max-280&&!acoes.some(function(b){var r=b.getBoundingClientRect();return r.top<innerHeight-20&&r.bottom>64});
     barra.classList.toggle('on',on);document.body.classList.toggle('com-barra',on&&getComputedStyle(barra).display!=='none');
     tb.classList.toggle('on',y>innerHeight*.5);tp.style.strokeDashoffset=(150.8*(1-(max>0?Math.min(y/max,1):0))).toFixed(1);topo.classList.toggle('rolou',y>8);
   }
@@ -72,6 +72,31 @@
       var mostra=function(l){M.animate(l,{opacity:[0,1],y:[26,0]},{type:'spring',stiffness:120,damping:20,delay:M.stagger(.08)})};
       if(g[1])M.inView(g[1],function(){mostra(its)},{amount:.15});else its.forEach(function(e){M.inView(e,function(){mostra([e])},{amount:.25})});
     });
+
+    /* exemplos da lista: cada um encena a função que explica. Rodam ao entrar na tela e voltam ao início ao sair */
+    var S={type:'spring',stiffness:320,damping:18},SM={type:'spring',stiffness:170,damping:20};
+    var at=function(t,o){var r={},k;for(k in o)r[k]=o[k];r.delay=t;return r};
+    var conta=function(e,de,ate,t,dur,f){e.textContent=f(de);return M.animate(de,ate,{duration:dur,delay:t,ease:'easeOut',onUpdate:function(v){e.textContent=f(Math.round(v))}})};
+    var reais=function(v){return 'R$ '+v},A=M.animate;
+    var ARTE={
+      lembrete:function(e){return [A(e,{opacity:[0,1],x:[60,0]},at(.1,SM)),A(e,{rotate:[0,-2.5,2.5,-1.5,1,0]},{duration:.6,delay:.75})]},
+      mensagem:function(e){var p=q('.pts',e),t=q('.tx',e);return [A(e,{opacity:[0,1],scale:[.8,1]},at(.1,S)),A(p,{opacity:[0,1,1,0]},{duration:1.2,delay:.2,times:[0,.1,.9,1]}),A(qs('i',p),{y:[0,-6,0]},{duration:.45,repeat:1,delay:M.stagger(.12,{startDelay:.3})}),A(t,{opacity:[0,1],y:[8,0]},{duration:.35,delay:1.4})]},
+      pix:function(e){var r=q('.qr',e);return [A(q('svg',r),{clipPath:['inset(0% 0% 100% 0%)','inset(0% 0% 0% 0%)']},{duration:.9,delay:.15,ease:'easeInOut'}),A(q('i',r),{y:[0,r.offsetHeight],opacity:[1,1,0]},{duration:.95,delay:.15,ease:'easeInOut'}),conta(q('b',e),0,85,.5,.8,reais),A(q('em',e),{opacity:[0,1],scale:[.2,1]},at(1.55,{type:'spring',stiffness:420,damping:13}))]},
+      alerta:function(e){var t=qs('span',e);return [A(t,{opacity:[0,1],scale:[.6,1],y:[16,0]},{type:'spring',stiffness:320,damping:18,delay:M.stagger(.16,{startDelay:.1})}),A(t[0],{x:[0,-7,7,-5,5,0]},{duration:.5,delay:.95})]},
+      foto:function(e){var c=q('.cam',e);return [A(q('img',c),{scale:[1.25,1]},{duration:.8,delay:.1,ease:'easeOut'}),A(q('u',c),{opacity:[0,1,1,0],scale:[1.25,1,1,.94]},{duration:1.1,delay:.1,times:[0,.35,.8,1]}),A(q('i',c),{opacity:[0,1,0]},{duration:.45,delay:1.05,times:[0,.2,1]}),A(q('.leg',e),{opacity:[0,1],x:[-14,0]},at(1.35,SM))]},
+      agenda:function(e){var b=qs('.dia>span',e),g=q('b',e);return [A(b,{opacity:[0,1],scaleX:[.2,1]},{type:'spring',stiffness:200,damping:22,delay:M.stagger(.17,{startDelay:.1})}),A(g,{opacity:[0,1],y:[-46,0],scale:[1.12,1]},at(1.35,{type:'spring',stiffness:260,damping:17}))]},
+      caixa:function(e){return [conta(q('b',e),0,940,.1,1.3,reais),A(qs('i u',e),{scaleX:[0,1]},{duration:.45,ease:'easeOut',delay:M.stagger(.38,{startDelay:.15})}),A(qs('small span',e),{opacity:[0,1],y:[8,0]},{duration:.3,delay:M.stagger(.38,{startDelay:.4})})]},
+      sumidos:function(e){var l=qs('div',e),n=qs('n',e),f=function(v){return ''+v};return [A(l,{opacity:[0,1],x:[-28,0]},{type:'spring',stiffness:170,damping:20,delay:M.stagger(.2,{startDelay:.1})}),conta(n[0],1,74,.35,1.1,f),conta(n[1],1,68,.55,1.1,f),A(qs('.ch',e),{opacity:[0,1],scale:[.2,1]},{type:'spring',stiffness:420,damping:13,delay:M.stagger(.18,{startDelay:1.75})})]}
+    };
+    /* começa quando o exemplo já subiu bem na tela; só volta ao início depois de sair dela por completo */
+    var pecas=qs('[data-arte]').map(function(e){e.style.visibility='hidden';return {e:e,c:[],foi:false}}),armado=false;
+    function encena(){
+      armado=false;pecas.forEach(function(p){
+        var r=p.e.getBoundingClientRect(),meio=r.top+r.height/2;
+        if(!p.foi&&meio<innerHeight*.76&&r.bottom>70){p.foi=true;p.e.style.visibility='';p.c=ARTE[p.e.dataset.arte](p.e)}
+        else if(p.foi&&(r.bottom<-60||r.top>innerHeight+60)){p.foi=false;p.c.forEach(function(k){k.complete&&k.complete()});p.e.style.visibility='hidden'}
+      })}
+    addEventListener('scroll',function(){if(!armado){armado=true;requestAnimationFrame(encena)}},{passive:true});addEventListener('resize',encena);encena();
 
     /* botões e cartões respondem ao toque */
     M.hover('.btn,.carr a',function(e){M.animate(e,{scale:1.025},{type:'spring',stiffness:400,damping:20});return function(){M.animate(e,{scale:1},{type:'spring',stiffness:400,damping:20})}});
