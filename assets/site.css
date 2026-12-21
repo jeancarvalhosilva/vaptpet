@@ -20,7 +20,12 @@ a{color:inherit}svg{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:var(--r);background:var(--coral);color:var(--tinta);font:700 18px/1.2 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
 .btn:hover{background:var(--coral-h)}.btn svg{flex:none}
 /* ação secundária: mesmo tamanho do botão principal, sem disputar a cor */
-.btn-2{background:#fff;box-shadow:inset 0 0 0 1.5px #B9C6D1}.btn-2:hover{background:var(--claro);box-shadow:inset 0 0 0 1.5px var(--mergulho)}
+.btn-2{position:relative;overflow:hidden;gap:12px;padding:0 26px 0 14px;background:linear-gradient(120deg,#CFF1F5,#F1FBFC 60%,#fff);box-shadow:inset 0 0 0 1.5px #7FD3DE,0 10px 26px -14px rgba(0,112,123,.55);color:var(--mergulho)}
+.btn-2:hover{background:linear-gradient(120deg,#BDEBF1,#E4F7F9 60%,#fff)}
+.btn-2 .fl{position:relative;width:36px;height:38px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--mergulho);overflow:hidden;font-size:17px;letter-spacing:-.03em;line-height:1;display:grid;place-items:end center;padding-bottom:6px;flex:none}
+.btn-2 .fl::before{content:"";position:absolute;inset:0 0 auto;height:11px;background:var(--mergulho)}
+.btn-2 .fl::after{content:"";position:absolute;top:4px;left:9px;width:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff 0 4px,transparent 4px 14px,#fff 14px)}
+.btn-2 .luz{position:absolute;inset:0 auto 0 0;width:60px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-90px) skewX(-18deg);pointer-events:none}
 .btn-p{min-height:46px;padding:0 20px;font-size:16px;border-radius:12px}
 .fio-link{display:inline-flex;align-items:center;min-height:48px;font:600 17px var(--sans);color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--turq)}
 .fio-link:hover{text-decoration-color:currentColor}

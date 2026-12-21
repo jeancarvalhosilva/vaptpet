@@ -90,13 +90,14 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 .av1{left:14px;right:14px;top:16px;width:auto;font-size:18px;padding:15px 18px 12px}.av2{left:14px;top:142px;font-size:16px}
 .av3{right:14px;bottom:16px;width:262px}.av0{bottom:22px}.hero .pausa{right:auto;left:14px;top:auto;bottom:16px}}
 @media(max-width:520px){.hero .acoes .btn{width:100%}}
+@media(min-width:1181px){.hero .acoes{flex-wrap:nowrap}.hero .acoes .btn{font-size:17px;padding-inline:20px}.hero .acoes .btn-2{padding-left:11px}}
 </style>
 <section class="hero" id="hero">
   <div class="wrap">
   <div class="hero-t">
     <h1><span>Seu banho e tosa no celular.</span> <span>O tutor avisado sem você digitar.</span></h1>
     <p class="lead">Agenda, WhatsApp, Pix e caixa em um app feito só para banho e tosa.</p>
-    <div class="acoes"><a class="btn js-zap" data-origem="Hero" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="btn btn-2" href="#comecar">Testar 30 dias grátis</a></div>
+    <div class="acoes"><a class="btn js-zap" data-origem="Hero" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="btn btn-2" href="#comecar"><span class="fl" aria-hidden="true">30</span>Testar 30 dias grátis<i class="luz" aria-hidden="true"></i></a></div>
   </div>
   <div class="hero-f" id="palco0">
     <div class="moldura"><img src="assets/fotos/banho-1600.webp" srcset="assets/fotos/banho-900.webp 900w, assets/fotos/banho-1600.webp 1600w" sizes="(max-width:860px) 200vw, 900px" width="1600" height="1543" fetchpriority="high" alt="Groomer de luvas lava um cachorro de pelo cacheado, coberto de shampoo, na banheira do banho e tosa"></div>
@@ -268,9 +269,16 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 .pn-f::before{width:520px;height:420px;right:-90px;top:-130px;background:var(--turq);opacity:.6}.pn-f::after{width:420px;height:340px;left:-110px;bottom:-150px;background:var(--coral);opacity:.4}
 .pn-v{position:relative;z-index:1;padding:clamp(20px,3.2vw,44px)}
 .pn-v :focus-visible{outline-color:#fff}
-.per{display:inline-grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.12);border-radius:14px;padding:4px}
-.per button{min-height:44px;padding:0 20px;border:0;border-radius:11px;background:none;color:#fff;font:600 16px var(--sans);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
-.per [aria-pressed=true]{background:#fff;color:var(--tinta)}
+.per-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.per{position:relative;display:inline-grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.12);border-radius:16px;padding:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.per button{position:relative;z-index:1;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:none;color:#fff;font:600 16px var(--sans);cursor:pointer;white-space:nowrap;transition:color .3s}
+.per [aria-pressed=true]{color:var(--tinta)}
+.per .pil{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:12px;background:#fff;overflow:hidden}
+.per .pil i{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--coral);transform:scaleX(0);transform-origin:0 50%}
+.per button::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(18,187,206,.55);opacity:0;pointer-events:none}
+.per button.toque::after{animation:toque .65s ease-out}
+.dica-p{display:flex;align-items:center;gap:8px;font-size:16px;color:#D3E0EA}
+.dica-p svg{flex:none;color:#7FE3EC}
 .kpi{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:28px clamp(20px,4vw,56px);margin-top:clamp(28px,3vw,42px)}
 .kpi dt{font-size:16px;color:#D3E0EA}
 .kpi dd{font-size:clamp(34px,4.2vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
@@ -288,12 +296,12 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 .pn-l p{color:var(--cinza);margin-top:4px}
 .pn .ex2{color:var(--cinza);font-size:15px;margin-top:14px}
 @media(max-width:860px){.pn .cab{grid-template-columns:minmax(0,1fr)}.pn-l{grid-template-columns:minmax(0,1fr);gap:22px}}
-@media(max-width:620px){.pn-f{border-radius:24px;padding:14px}.per{display:grid}.per button{padding:0 8px}.kpi{grid-template-columns:1fr 1fr;gap:26px 18px}.kpi>div:first-child{grid-column:1/-1}.kpi>div:first-child dd:nth-of-type(1){font-size:48px}.bars{height:170px}}
+@media(max-width:620px){.pn-f{border-radius:24px;padding:14px}.per{display:grid;width:100%}.per button{padding:0 6px}.kpi{grid-template-columns:1fr 1fr;gap:26px 18px}.kpi>div:first-child{grid-column:1/-1}.kpi>div:first-child dd:nth-of-type(1){font-size:48px}.bars{height:170px}}
 </style>
 <section class="secao pn" id="painel"><div class="wrap">
   <div class="cab"><h2>Os números do seu negócio, sem planilha.</h2><p class="lead">O painel responde o que todo dono quer saber: quanto entrou, quantos pets passaram e se está melhor que antes.</p></div>
   <div class="pn-f"><div class="vidro escuro pn-v" id="pn">
-    <div class="per" role="group" aria-label="Período"><button type="button" data-per="7" aria-pressed="true">7 dias</button><button type="button" data-per="30" aria-pressed="false">30 dias</button><button type="button" data-per="90" aria-pressed="false">90 dias</button></div>
+    <div class="per-l"><div class="per" id="per" role="group" aria-label="Período"><span class="pil" id="pil" aria-hidden="true"><i></i></span><button type="button" data-per="7" aria-pressed="true">7 dias</button><button type="button" data-per="30" aria-pressed="false">30 dias</button><button type="button" data-per="90" aria-pressed="false">90 dias</button></div><p class="dica-p" id="dica-p"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a2 2 0 0 1 4 0v6l5.2 1.1a2.4 2.4 0 0 1 1.9 2.7l-.6 3.7A4 4 0 0 1 15.600 22h-2.900a4 4 0 0 1-3.100-1.500L5.300 15.300a1.700 1.700 0 0 1 2.500-2.300z"/></svg>Toque para trocar o período</p></div>
     <dl class="kpi">
       <div><dt>Faturamento</dt><dd id="k-fat">R$ 4.760</dd><dd id="k-fat2">12% a mais que nos 7 dias anteriores</dd></div>
       <div><dt>Ticket médio</dt><dd id="k-tic">R$ 85</dd><dd id="k-tic2">Era R$ 81</dd></div>
@@ -313,6 +321,14 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 <!-- SIMPLES + FUNÇÕES -->
 <style>
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
+.molhada{position:relative;white-space:nowrap}
+.molhada i{position:absolute;top:88%;width:.25em;height:.25em;border-radius:0 50% 50% 50%;rotate:45deg;background:radial-gradient(circle at 65% 65%,#D9F7FA,#12BBCE 75%);opacity:0}
+.molhada i:nth-child(1){left:14%}.molhada i:nth-child(2){left:52%;width:.19em;height:.19em}.molhada i:nth-child(3){left:81%}
+.nums li .mi{display:flex;align-items:center;height:44px;margin-bottom:14px;position:relative}
+.mi-c{gap:7px}.mi-c i{width:36px;height:14px;border-radius:5px;background:#DCE5EC;overflow:hidden}.mi-c u{display:block;height:100%;background:var(--turq);transform-origin:0 50%}
+.mi-t i{width:40px;height:40px;border-radius:50%;background:var(--coral)}.mi-t u{position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;border:3px solid var(--coral);opacity:0}
+.nums .mi-e{width:138px;max-width:100%;justify-content:space-between}.mi-e i{width:15px;height:15px;border-radius:50%;background:var(--mergulho);position:relative}.mi-e i:last-child{background:var(--turq)}.mi-e u{position:absolute;left:6px;right:6px;top:21px;height:3px;background:var(--mergulho);transform-origin:0 50%}
+.mi-p i{width:27px;height:42px;border-radius:7px;background:var(--mergulho);padding:9px 5px;display:grid;gap:4px;align-content:start}.mi-p u{height:3px;border-radius:2px;background:#8FDDE7}.mi-p u:last-child{width:60%}
 .nums b{display:block;font-size:clamp(34px,3.8vw,52px);letter-spacing:-.04em;line-height:1.05;color:var(--mergulho)}
 .nums span{color:var(--cinza)}
 .fz{position:relative;margin-top:clamp(56px,6vw,92px);border-radius:28px;overflow:hidden;padding:clamp(14px,3vw,44px);background:linear-gradient(120deg,#BFE9EF,#E3F1F4 45%,#FFDCD2)}
@@ -327,9 +343,9 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 @media(max-width:460px){.fs{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <section class="secao" id="funcoes" style="padding-top:0"><div class="wrap">
-  <h2>Simples para usar com a mão molhada.</h2>
+  <h2>Simples para usar com a mão <span class="molhada">molhada.<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></h2>
   <p class="lead" style="margin-top:18px">Sistema genérico pede RG, profissão e data de nascimento do tutor. No VaptPet, bastam tutor, WhatsApp e pet para agendar.</p>
-  <ul class="nums"><li><b>3 campos</b><span>para cadastrar tutor e pet</span></li><li><b>1 toque</b><span>para cada etapa do atendimento</span></li><li><b>6 etapas</b><span>do agendamento à entrega</span></li><li><b>0 papel</b><span>agenda, ficha e caixa no celular</span></li></ul>
+  <ul class="nums"><li><span class="mi mi-c" aria-hidden="true"><i><u></u></i><i><u></u></i><i><u></u></i></span><b>3 campos</b><span>para cadastrar tutor e pet</span></li><li><span class="mi mi-t" aria-hidden="true"><i></i><u></u></span><b>1 toque</b><span>para cada etapa do atendimento</span></li><li><span class="mi mi-e" aria-hidden="true"><u></u><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6 etapas</b><span>do agendamento à entrega</span></li><li><span class="mi mi-p" aria-hidden="true"><i><u></u><u></u><u></u></i></span><b>0 papel</b><span>agenda, ficha e caixa no celular</span></li></ul>
   <div class="fz"><div class="fs vidro">
     <div><h3>Agenda</h3><ul><li>Horários livres e encaixe</li><li>Mês inteiro num olhar <em>Novo</em></li><li>Agendar com o polegar <em>Novo</em></li><li>Folgas e bloqueios</li><li>Retorno automático</li></ul></div>
     <div><h3>Atendimento</h3><ul><li>Check-in com foto</li><li>Alertas e nota do pet <em>Novo</em></li><li>Tosa preferida</li><li>Histórico de cada pet</li><li>Desfazer na hora <em>Novo</em></li></ul></div>
