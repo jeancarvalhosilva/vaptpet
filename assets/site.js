@@ -1,4 +1,4 @@
-/* VaptPet: comportamento do site. Sem bibliotecas. */
+/* VaptPet: comportamento do site. Animações com Motion (assets/motion.min.js). */
 (function(){
   var $=function(id){return document.getElementById(id)};
   var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, raiz=document.documentElement;
@@ -23,10 +23,68 @@
     new IntersectionObserver(function(e){visto=e[0].isIntersecting;anda()},{threshold:.35}).observe(el);
     btn.addEventListener('click',function(){parado=!parado;btn.setAttribute('aria-pressed',parado);btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(parado?'Pausar':'Continuar',parado?'Continuar':'Pausar'));anda()});
   }
-  if(!reduz&&'IntersectionObserver' in window){
-    cena('cena1',[[0,0,1500],[1,0,450],[2,0,900],[2,1,380],[2,2,380],[2,3,800],[2,4,1100],[2,5,1300],[2,6,1300],[2,7,3600]]);
+  if(!reduz&&'IntersectionObserver' in window)
     cena('cena2',[[0,0,900],[1,0,850],[2,0,1100],[3,0,850],[4,0,1100],[5,0,800],[6,0,1300],[7,0,3800]]);
+
+  /* Motion (antigo Framer Motion). Sem a biblioteca, ou com "reduzir movimento", a página fica no quadro final */
+  var M=window.Motion,mola={type:'spring',stiffness:240,damping:22},q=function(s,r){return (r||document).querySelector(s)},qs=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  function roteiro(el,btn,preparar,passos){
+    var visto=false,parado=false;
+    btn.addEventListener('click',function(){parado=!parado;btn.setAttribute('aria-pressed',parado);btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(parado?'Pausar':'Continuar',parado?'Continuar':'Pausar'))});
+    new IntersectionObserver(function(e){visto=e[0].isIntersecting},{threshold:.2}).observe(el);
+    function dorme(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    async function pausa(ms){await dorme(ms);while(!visto||parado||document.hidden)await dorme(160)}
+    preparar();
+    (async function(){for(;;){await pausa(250);await passos(pausa);preparar(true);await pausa(550)}})();
   }
+  var some=function(e){M.animate(e,{opacity:0,y:-10},{duration:.35})},
+      entra=function(e,x,y){return M.animate(e,{opacity:[0,1],x:[x||0,0],y:[y||0,0],scale:[.9,1]},mola)};
+  if(M&&!reduz){
+    /* abertura: um toque, o aviso se monta, o tutor responde, o Pix entra */
+    var h0=$('palco0'),a0=q('.av0',h0),a1=q('.av1',h0),a2=q('.av2',h0),a3=q('.av3',h0),campos=qs('i',a1),env=q('small',a1),pago=q('em',a3),valor=$('valor');
+    M.animate(q('.moldura',h0),{clipPath:['inset(0% 0% 0% 12% round 0px 0px 0px 44px)','inset(0% 0% 0% 0% round 0px 0px 0px 44px)']},{duration:1.1,ease:[.2,.75,.15,1]}).then(function(){q('.moldura',h0).style.clipPath=''});
+    roteiro(h0,q('.pausa',h0),function(sai){
+      if(sai)[a1,a2,a3].forEach(some);else [a0,a1,a2,a3].forEach(function(e){e.style.opacity=0});
+    },async function(pausa){
+      campos.forEach(function(c){c.style.color='transparent';c.style.background='rgba(13,26,36,.12)'});env.style.opacity=0;pago.style.opacity=0;valor.textContent='R$ 0,00';
+      entra(a0,0,26);await pausa(1300);
+      a0.classList.add('toque');M.animate(a0,{scale:[1,.93,1]},{duration:.35});await pausa(520);a0.classList.remove('toque');some(a0);
+      entra(a1,-40,0);await pausa(650);
+      for(var c of campos){M.animate(c,{backgroundColor:['rgba(13,26,36,.12)','#FBE3A8'],scale:[.8,1.08,1]},{duration:.45});c.style.color='';await pausa(340)}
+      await pausa(250);M.animate(env,{opacity:1},{duration:.4});await pausa(900);
+      entra(a2,30,14);await pausa(1300);
+      entra(a3,40,20);M.animate(0,85,{duration:1,ease:'easeOut',onUpdate:function(v){valor.textContent='R$ '+v.toFixed(2).replace('.',',')}});await pausa(1250);
+      M.animate(pago,{opacity:[0,1],scale:[.3,1]},{type:'spring',stiffness:420,damping:14});await pausa(3800);
+    });
+
+    /* ficha do pet: os vidros pousam sobre a foto */
+    var c1=$('cena1'),ks=qs('.vidro',c1);
+    roteiro(c1,q('.pausa',c1.parentNode),function(sai){sai?ks.forEach(some):ks.forEach(function(e){e.style.opacity=0})},
+      async function(pausa){for(var k=0;k<ks.length;k++){entra(ks[k],k===0?-24:k<4?34:0,k===4?34:0);if(k===1)M.animate(ks[1],{rotate:[0,-2.5,2.5,-1.5,0]},{duration:.5,delay:.35});await pausa(k===1?1100:620)}await pausa(3600)});
+
+    /* profundidade ao rolar */
+    [['.hero-f img',26],['.c1 img',22],['.com>img',46]].forEach(function(p){var e=q(p[0]);M.scroll(M.animate(e,{y:[-p[1],p[1]]},{ease:'linear'}),{target:e.parentNode,offset:['start end','end start']})});
+
+    /* blocos entram em sequência; só o que ainda não foi visto */
+    [['.lista>li',''],['.nums li','.nums'],['.fs>div','.fs'],['.passos li','.passos'],['.seg>div','.seg'],['.faq details','.faq']].forEach(function(g){
+      var its=qs(g[0]).filter(function(e){return e.getBoundingClientRect().top>innerHeight});if(!its.length)return;
+      its.forEach(function(e){e.style.opacity=0});
+      var mostra=function(l){M.animate(l,{opacity:[0,1],y:[26,0]},{type:'spring',stiffness:120,damping:20,delay:M.stagger(.08)})};
+      if(g[1])M.inView(g[1],function(){mostra(its)},{amount:.15});else its.forEach(function(e){M.inView(e,function(){mostra([e])},{amount:.25})});
+    });
+
+    /* botões e cartões respondem ao toque */
+    M.hover('.btn,.carr a',function(e){M.animate(e,{scale:1.025},{type:'spring',stiffness:400,damping:20});return function(){M.animate(e,{scale:1},{type:'spring',stiffness:400,damping:20})}});
+    M.press('.btn,.carr a,.setas button',function(e){M.animate(e,{scale:.96},{duration:.12});return function(){M.animate(e,{scale:1},{type:'spring',stiffness:420,damping:16})}});
+  }
+
+  /* carrossel das redes: avança sozinho até o visitante assumir */
+  var carr=$('carr');
+  function gira(s){var l=carr.firstElementChild.offsetWidth+20,fim=carr.scrollWidth-carr.clientWidth-4,x=carr.scrollLeft;carr.scrollTo({left:s>0&&x>=fim?0:s<0&&x<4?fim+4:x+s*l,behavior:reduz?'auto':'smooth'})}
+  var auto=null,largou=false;function larga(){largou=true;clearInterval(auto)}
+  $('r-ant').addEventListener('click',function(){larga();gira(-1)});$('r-prox').addEventListener('click',function(){larga();gira(1)});
+  ['pointerdown','pointerenter','focusin','wheel','touchstart'].forEach(function(t){carr.addEventListener(t,larga,{passive:true})});
+  if(!reduz&&'IntersectionObserver' in window)new IntersectionObserver(function(e){clearInterval(auto);if(e[0].isIntersecting&&!largou)auto=setInterval(function(){gira(1)},2800)},{threshold:.5}).observe(carr);
 
   /* indicação */
   var msg='Olha esse app feito só pra banho e tosa: agenda organizada, aviso pro tutor no WhatsApp e Pix na hora, tudo pelo celular. Lembrei de você! 🐾 https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';

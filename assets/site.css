@@ -3,7 +3,7 @@
 @font-face{font-family:NunitoMarca;src:url(fontes/nunito-marca.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @view-transition{navigation:auto}
 :root{--tinta:#0D1A24;--mergulho:#1B4565;--cinza:#52667A;--fio:#DDE4EA;--claro:#F3F6F8;--coral:#FF6B4A;--coral-h:#FF8063;--turq:#12BBCE;--turq-t:#00707B;
---sans:Hanken,system-ui,sans-serif;--lado:clamp(20px,5vw,64px);--vao:clamp(72px,9vw,136px);--r:14px;--curva:cubic-bezier(.2,.75,.15,1)}
+--sans:Hanken,system-ui,sans-serif;--lado:clamp(20px,5vw,64px);--vao:clamp(92px,12vw,184px);--r:14px;--curva:cubic-bezier(.2,.75,.15,1)}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 17px/1.55 var(--sans);color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -22,9 +22,13 @@ a{color:inherit}svg{display:block}
 .btn-p{min-height:46px;padding:0 20px;font-size:16px;border-radius:12px}
 .fio-link{display:inline-flex;align-items:center;min-height:48px;font:600 17px var(--sans);color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--turq)}
 .fio-link:hover{text-decoration-color:currentColor}
+/* vidro: só sobre foto ou cor. O fundo é opaco o bastante para o texto continuar legível em qualquer parte da imagem */
+.vidro{background:linear-gradient(140deg,rgba(255,255,255,.84),rgba(255,255,255,.7));-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(255,255,255,.75);border-radius:20px;box-shadow:0 18px 44px -14px rgba(13,26,36,.38),inset 0 1px 0 rgba(255,255,255,.8);color:var(--tinta)}
+.vidro.escuro{background:linear-gradient(140deg,rgba(24,44,60,.72),rgba(13,26,36,.6));border-color:rgba(255,255,255,.2);box-shadow:0 18px 44px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);color:#fff}
+@media(prefers-reduced-transparency:reduce){.vidro{background:#fff}.vidro.escuro{background:var(--tinta)}}
 .acoes{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-top:32px}
-.topo{position:sticky;top:0;z-index:30;background:#fff;transition:box-shadow .2s}
-.topo.rolou{box-shadow:0 1px 0 var(--fio)}
+.topo{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);transition:box-shadow .2s}
+.topo.rolou{box-shadow:0 1px 0 rgba(13,26,36,.08)}
 .topo .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .marca{display:flex;align-items:center;gap:9px;text-decoration:none;color:#0F2942;font:700 24px/1 NunitoMarca,sans-serif;letter-spacing:-.01em}
 .marca b{font-weight:900}.marca img{width:40px;height:30px}
@@ -32,7 +36,7 @@ a{color:inherit}svg{display:block}
 .topo nav a{white-space:nowrap}.topo nav a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0}
 .topo nav a:not(.btn):hover{color:var(--turq-t)}
 @media(max-width:860px){.topo nav a:not(.btn){display:none}.topo .wrap{height:64px}}
-.barra{position:fixed;inset:auto 0 0;z-index:40;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--fio);translate:0 110%;transition:translate .4s var(--curva)}
+.barra{position:fixed;inset:auto 0 0;z-index:40;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 -1px 0 rgba(13,26,36,.08);translate:0 110%;transition:translate .4s var(--curva)}
 .barra.on{translate:none}.barra .btn{flex:1;min-height:52px}
 .topo-btn{position:fixed;right:22px;bottom:22px;z-index:41;width:50px;height:50px;border:0;padding:0;border-radius:50%;background:var(--mergulho);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,bottom .4s var(--curva)}
 .topo-btn.on{opacity:1;visibility:visible}.topo-btn svg{grid-area:1/1}
