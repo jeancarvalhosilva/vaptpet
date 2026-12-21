@@ -134,13 +134,46 @@
   painel(7,false);
   if(M&&!reduz)M.inView('#bars',function(){painel(7,true)},{amount:.4});
 
-  /* carrossel das redes: avança sozinho até o visitante assumir */
-  var carr=$('carr');
-  function gira(s){var l=carr.firstElementChild.offsetWidth+20,fim=carr.scrollWidth-carr.clientWidth-4,x=carr.scrollLeft;carr.scrollTo({left:s>0&&x>=fim?0:s<0&&x<4?fim+4:x+s*l,behavior:reduz?'auto':'smooth'})}
-  var auto=null,largou=false;function larga(){largou=true;clearInterval(auto)}
-  $('r-ant').addEventListener('click',function(){larga();gira(-1)});$('r-prox').addEventListener('click',function(){larga();gira(1)});
-  ['pointerdown','pointerenter','focusin','wheel','touchstart'].forEach(function(t){carr.addEventListener(t,larga,{passive:true})});
-  if(!reduz&&'IntersectionObserver' in window)new IntersectionObserver(function(e){clearInterval(auto);if(e[0].isIntersecting&&!largou)auto=setInterval(function(){gira(1)},2800)},{threshold:.5}).observe(carr);
+  /* slogan: uma palavra de cada vez, na mesma linha; "VaptPet!" entra correndo, com os traços do logo */
+  if(M&&!reduz){
+    var sl=$('slogan'),pal=qs(':scope>span',sl),tr=qs('i',sl),slc=[];
+    var some0=function(){pal.forEach(function(e){e.style.opacity=0})};some0();
+    M.inView(sl,function(){
+      var A=M.animate,m={type:'spring',stiffness:300,damping:19};
+      slc=[A(pal[0],{opacity:[0,1],y:[30,0],scale:[.86,1]},Object.assign({delay:.25},m)),A(pal[1],{opacity:[0,1],y:[30,0],scale:[.86,1]},Object.assign({delay:1.15},m)),
+        A(pal[2],{opacity:[0,1]},{duration:.12,delay:2.05}),A(pal[2],{x:[innerWidth*.45,0],skewX:[16,0]},{type:'spring',stiffness:230,damping:20,delay:2.05}),
+        A(tr,{opacity:[0,1,0],scaleX:[.2,1.25,0]},{duration:.75,delay:M.stagger(.05,{startDelay:2.08})})];
+      return function(){slc.forEach(function(k){k.stop&&k.stop()});some0()};
+    },{amount:.9});
+  }
+
+  /* carrossel das redes: esteira lenta e sem fim. Cópias só visuais; para com o toque e volta sozinha */
+  (function(){
+    var carr=$('carr'),orig=[].slice.call(carr.children),btn=$('r-pausa'),pos=0,ant=null,visivel=false,parado=reduz,livre=0,puxa=null;
+    for(var k=0;k<2;k++)orig.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('a').tabIndex=-1;carr.append(c)});
+    var volta=function(){return carr.children[orig.length].offsetLeft-carr.children[0].offsetLeft},passo=function(){return carr.children[1].offsetLeft-carr.children[0].offsetLeft};
+    var ajusta=function(){var L=volta();while(pos>=L*2)pos-=L;while(pos<L*.5)pos+=L};
+    pos=volta()-Math.max(20,(innerWidth-1072)/2);ajusta();carr.scrollLeft=pos;
+    if(reduz)btn.hidden=true;
+    function quadro(t){
+      if(!visivel){ant=null;return}
+      if(ant!==null&&!parado&&!puxa&&t>livre){pos+=Math.min(t-ant,60)*.03;ajusta();carr.scrollLeft=pos}
+      ant=t;requestAnimationFrame(quadro);
+    }
+    new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!visivel){visivel=true;requestAnimationFrame(quadro)}visivel=v}).observe(carr);
+    function segura(ms){livre=performance.now()+ms}
+    ['pointerdown','touchstart','touchmove','wheel'].forEach(function(n){carr.addEventListener(n,function(){segura(2600)},{passive:true})});
+    carr.addEventListener('scroll',function(){if(performance.now()<livre&&!puxa){pos=carr.scrollLeft;if(Math.abs(livre-performance.now())<1200)segura(1200)}},{passive:true});
+    carr.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')livre=Infinity});carr.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){pos=carr.scrollLeft;segura(500)}});
+    carr.addEventListener('focusin',function(){livre=Infinity});carr.addEventListener('focusout',function(){pos=carr.scrollLeft;segura(500)});
+    function gira(s){
+      pos=carr.scrollLeft;ajusta();var de=pos,ate=pos+s*passo();puxa&&puxa.stop&&puxa.stop();
+      if(!M||reduz){pos=ate;ajusta();carr.scrollLeft=pos;return}
+      puxa=M.animate(de,ate,{duration:.6,ease:[.2,.75,.15,1],onUpdate:function(v){carr.scrollLeft=v},onComplete:function(){pos=ate;ajusta();carr.scrollLeft=pos;puxa=null;segura(1500)}});
+    }
+    $('r-ant').addEventListener('click',function(){gira(-1)});$('r-prox').addEventListener('click',function(){gira(1)});
+    btn.addEventListener('click',function(){parado=!parado;btn.setAttribute('aria-pressed',parado);btn.setAttribute('aria-label',parado?'Continuar carrossel':'Pausar carrossel')});
+  })();
 
   /* indicação */
   var msg='Olha esse app feito só pra banho e tosa: agenda organizada, aviso pro tutor no WhatsApp e Pix na hora, tudo pelo celular. Lembrei de você! 🐾 https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';
