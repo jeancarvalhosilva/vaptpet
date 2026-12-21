@@ -25,7 +25,6 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="facebook-domain-verification" content="j3xr2z27skza3i6w2r5e70jagy9uw1" />
-<link rel="preload" href="assets/fontes/redhat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
@@ -85,369 +84,174 @@ src="https://www.facebook.com/tr?id=1717336383432759&ev=PageView&noscript=1"
 <symbol id="qr" viewBox="0 0 29 29"><path fill="#fff" d="M0 0h29v29H0z"/><path fill="#12293B" fill-rule="evenodd" d="M2 2h7v7H2zm1 1v5h5V3zm1 1h3v3H4zM20 2h7v7h-7zm1 1v5h5V3zm1 1h3v3h-3zM2 20h7v7H2zm1 1v5h5v-5zm1 1h3v3H4zM11 2h2v2h-2zM14 3h2v3h-2zM17 2h1v3h-1zM11 6h2v3h-2zM16 7h2v2h-2zM2 11h3v1H2zM7 11h2v2H7zM11 11h3v2h-3zM16 11h2v3h-2zM20 11h1v2h-1zM23 11h4v1h-4zM2 14h1v3H2zM5 14h4v2H5zM12 15h2v2h-2zM18 15h3v1h-3zM24 14h2v3h-2zM10 18h2v2h-2zM15 18h2v2h-2zM19 18h2v2h-2zM23 19h4v2h-4zM11 22h3v2h-3zM16 22h2v3h-2zM20 22h2v2h-2zM24 23h3v1h-3zM11 26h2v1h-2zM15 26h4v1h-4zM21 25h2v2h-2zM25 26h2v1h-2z"/></symbol>
 </svg>
 
-<header class="topo" id="topo">
-  <div class="wrap">
-    <a class="marca" href="#" aria-label="VaptPet, início"><img src="assets/simbolo.png" alt="" width="40" height="30"><span>Vapt<b>Pet</b></span></a>
-    <nav aria-label="Principal">
-      <a href="#dores">O que ele resolve</a>
-      <a href="#um-dia">Um dia de uso</a>
-      <a href="#funcoes">Funções</a>
-      <a href="#confianca">Segurança</a>
-      <a href="#comecar">30 dias grátis</a>
-      <a class="btn btn-p js-zap" data-origem="Topo" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">Quero ver</a>
-    </nav>
-  </div>
-</header>
+<header class="topo" id="topo"><div class="wrap">
+  <a class="marca" href="#" aria-label="VaptPet, início"><img src="assets/simbolo.png" alt="" width="40" height="30"><span>Vapt<b>Pet</b></span></a>
+  <nav aria-label="Principal"><a href="#solucoes">O que resolve</a><a href="#funcoes">Funções</a><a href="#comecar">30 dias grátis</a><a href="#faq">Dúvidas</a><a class="btn btn-p js-zap" data-origem="Topo" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">Quero ver</a></nav>
+</div></header>
 
 <main>
-
-<!-- HERO: a Mel passa pelas 6 etapas; ilustração, sem telas do app -->
+<!-- HERO: o celular é o do tutor (agenda e WhatsApp); não é tela do app -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(800px,calc(100svh - 72px))}
-.hero-t{padding:clamp(36px,4vw,64px) clamp(24px,4vw,64px) clamp(36px,4vw,64px) max(var(--lado),calc((100vw - 1400px)/2 + var(--lado)));align-self:center}
-.hero h1{font-size:clamp(37px,4.75vw,76px);line-height:1}
+.hero{overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:min(720px,calc(100svh - 72px))}
+.hero h1{font-size:clamp(39px,5.1vw,70px);line-height:1.02}
 .hero .lead{margin-top:22px}
-.hero .gratis{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:16px;color:#C9D9E4}
-.hero .gratis b{color:#fff}
-.banho{background:var(--turq);position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
-.banho .mel{position:relative;align-self:end;justify-self:center;width:min(84%,520px);aspect-ratio:1;margin-top:20px}
-.banho .mel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.banho .es{transition:opacity .4s,scale .6s var(--curva);opacity:0;scale:.86;transform-origin:50% 40%}
-.banho .le{transition:opacity .3s,translate .6s var(--curva);opacity:0;translate:0 -5%}
-.banho[data-e="3"] .es,.banho[data-e="4"] .le,.banho[data-e="5"] .le{opacity:1;scale:1;translate:none}
-.efeito{position:absolute;left:clamp(16px,2.6vw,40px);top:clamp(16px,2.6vw,40px);width:min(300px,64%);background:#fff;border-radius:var(--r);padding:16px 18px;color:var(--cinza);font-size:16px;line-height:1.4;z-index:2}
-.efeito b{display:block;font:800 21px/1.2 var(--tit);letter-spacing:-.015em;color:var(--mergulho);margin-bottom:4px}
-.efeito.muda{animation:chega .5s var(--curva)}
-@keyframes chega{from{translate:-24px 0;opacity:0}}
-.etapas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--noite);position:relative;z-index:2}
-.etapas button{min-height:62px;padding:12px 6px 10px;border:0;border-top:5px solid rgba(255,255,255,.18);background:none;color:#B9CAD7;font:600 14px/1.15 var(--sans);cursor:pointer;transition:border-color .3s,color .3s}
-.etapas button.foi{border-color:var(--turq)}
-.etapas button[aria-pressed=true]{border-color:var(--coral);color:#fff}
-.etapas button:hover{color:#fff}
-.etapas button:focus-visible{outline-color:#fff;outline-offset:-4px}
-@media(max-width:900px){
-.hero{grid-template-columns:minmax(0,1fr);min-height:0}
-.hero-t{padding:26px var(--lado) 32px}
-.hero .lead{margin-top:16px;font-size:17px}.hero .acoes{margin-top:22px}.hero .gratis{margin-top:16px}
-.banho{height:470px}.banho .mel{width:330px;justify-self:end;margin:70px 6px 0 0}
-.etapas button{font-size:13px;padding-inline:3px;overflow-wrap:anywhere}
-}
-@media(max-width:480px){.etapas{grid-template-columns:repeat(3,minmax(0,1fr))}.etapas button{min-height:50px}.banho{height:500px}}
+.hero .g{margin-top:18px;color:var(--cinza);font-size:16px}
+.cel{align-self:end;justify-self:center;width:min(370px,100%);border:10px solid var(--tinta);border-bottom:0;border-radius:54px 54px 0 0;background:var(--turq);height:min(610px,calc(100svh - 120px));min-height:500px;position:relative;overflow:hidden;color:#fff;padding:54px 14px 0;text-align:center}
+.cel::before{content:"";position:absolute;top:14px;left:50%;width:92px;height:25px;margin-left:-46px;border-radius:20px;background:var(--tinta)}
+.cel .dt{font-weight:600;font-size:16px;color:var(--tinta)}
+.cel .hr{font-size:86px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--tinta);margin-bottom:18px}
+.nt{background:#fff;border-radius:20px;color:var(--tinta);text-align:left;padding:13px 16px;margin-top:9px;font-size:16px;line-height:1.38;position:relative;z-index:2;animation:nt .7s var(--curva) both}
+.nt+.nt{animation-delay:.7s}
+@keyframes nt{from{opacity:0;translate:0 -18px}}
+.nt b{display:flex;justify-content:space-between;gap:10px;font-weight:700}.nt b span{font-weight:400;color:var(--cinza);font-size:14px}
+.cel svg{position:absolute;left:50%;bottom:-34px;width:320px;height:320px;margin-left:-160px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:26px;gap:40px}.cel{height:560px;width:min(340px,100%)}.hero .lead{margin-top:16px}.hero .acoes{margin-top:24px}}
 </style>
-<section class="hero escuro" id="hero">
-  <div class="hero-t">
+<section class="hero" id="hero"><div class="wrap">
+  <div>
     <h1>Seu banho e tosa no celular. O tutor avisado sem você digitar.</h1>
-    <p class="lead">O app do groomer e do dono de banho e tosa: agenda, check-in com foto, aviso no WhatsApp, Pix com o valor certo e caixa. Você cuida do pet, o VaptPet cuida do resto.</p>
+    <p class="lead">Agenda, check-in com foto, aviso no WhatsApp, Pix com o valor certo e caixa. Um app feito só para banho e tosa: do groomer da van à loja do bairro.</p>
     <div class="acoes"><a class="btn js-zap" data-origem="Hero" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="fio-link" href="#comecar">Testar 30 dias grátis</a></div>
-    <p class="gratis"><span><b>30 dias grátis</b>, sem cartão</span><span>Abre no navegador, sem baixar nada</span></p>
+    <p class="g">Sem cartão. Sem baixar nada. Sem fidelidade.</p>
   </div>
-  <div class="banho" id="banho" data-e="0">
-    <div class="efeito" id="efeito" aria-live="off"><b>Mel, amanhã às 09:00</b><span>Horário marcado com nome, WhatsApp e pet. Mais nada.</span></div>
-    <div class="mel" role="img" aria-label="Ilustração da Mel, cadela que passa pelo banho e tosa"><svg><use href="#p-mel"/></svg><svg class="es"><use href="#espuma"/></svg><svg class="le"><use href="#lenco"/></svg></div>
-    <div class="etapas" id="etapas" role="group" aria-label="As 6 etapas do atendimento">
-      <button type="button" aria-pressed="true">Agendado</button><button type="button" aria-pressed="false">Confirmado</button><button type="button" aria-pressed="false">Check-in</button><button type="button" aria-pressed="false">No banho</button><button type="button" aria-pressed="false">Pronto</button><button type="button" aria-pressed="false">Pago</button>
-    </div>
+  <div class="cel" role="img" aria-label="Celular da tutora Vera com dois avisos: mensagem no WhatsApp dizendo que a Mel está pronta e Pix do banho com o valor">
+    <p class="dt" aria-hidden="true">Celular da tutora</p><p class="hr" aria-hidden="true">10:05</p>
+    <div class="nt" aria-hidden="true"><b>Espaço Patinhas <span>WhatsApp</span></b>Oi, Vera! A Mel já está prontinha e cheirosa.</div>
+    <div class="nt" aria-hidden="true"><b>Pix do banho da Mel <span>WhatsApp</span></b>R$ 85,00, copia e cola</div>
+    <svg aria-hidden="true"><use href="#p-mel"/><use href="#lenco"/></svg>
   </div>
-</section>
+</div></section>
 
-<!-- DORES -->
+<!-- PROBLEMA → SOLUÇÃO -->
 <style>
-.dores-g{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(40px,6vw,104px)}
-.dores-i{position:sticky;top:112px;align-self:start}
-.dores-i h2{font-size:clamp(34px,3.9vw,56px)}
-.dores-i .lead{margin-top:20px}
-.dores-i ol{margin-top:30px;border-left:3px solid var(--fio)}
-.dores-i li a{display:block;padding:6px 0 6px 18px;margin-left:-3px;border-left:3px solid transparent;text-decoration:none;font-weight:600;color:var(--cinza);transition:color .3s,border-color .3s}
-.dores-i li a:hover{color:var(--mergulho)}
-.dores-i li a[aria-current]{border-color:var(--coral);color:var(--mergulho)}
-.dor{margin-bottom:clamp(56px,6vw,96px)}
-.dor:last-child{margin-bottom:0}
-.painel{border-radius:var(--r);padding:clamp(24px,3.2vw,48px);background:var(--c);min-height:clamp(400px,38vw,540px);display:grid;grid-template-rows:auto 1fr;gap:32px;overflow:hidden;position:relative}
-.painel blockquote{margin:0;font:800 clamp(27px,3vw,44px)/1.08 var(--tit);letter-spacing:-.03em;color:var(--tx,var(--mergulho));max-width:14em;text-wrap:balance}
-.painel .cena{align-self:end;justify-self:end;width:100%;position:relative}
-.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 32px;margin-top:22px}
-.sol p{color:var(--cinza)}
-.ficha{background:#fff;border-radius:var(--r);padding:18px 20px;color:var(--cinza);font-size:16px;line-height:1.4}
-.ficha b{color:var(--mergulho)}
-.gr{font:800 24px/1.15 var(--tit);letter-spacing:-.02em;color:var(--mergulho);display:block}
-/* 1 lembrete */
-.lemb{width:min(400px,100%);margin-left:auto;display:grid;gap:10px}
-.lemb .ficha{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center}
-.lemb .ficha:nth-child(2){margin-left:36px;margin-right:-36px}
-.lemb .qd{font:800 15px/1.1 var(--sans);background:var(--coral);color:var(--noite);border-radius:4px;padding:12px 10px;text-align:center;width:84px}
-/* 2 thor */
-.thor{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:calc(-1*clamp(24px,3.2vw,48px))}
-.thor svg{width:min(330px,56%);aspect-ratio:1;height:auto;flex:none}
-.thor ul{display:grid;gap:8px;padding-bottom:clamp(24px,3.2vw,48px);justify-items:end}
-.thor li{background:#fff;border-radius:4px;padding:10px 16px;font-weight:700;color:var(--tinta);width:max-content;max-width:100%}
-.thor li:first-child{background:#C9291C;color:#fff;font-size:20px}
-/* 3 mensagem */
-.msg{max-width:520px;margin-left:auto}
-.msg .ficha{font-size:clamp(19px,1.9vw,25px);line-height:1.5;color:var(--tinta);padding:24px 26px}
-.msg mark{background:var(--ouro-c);color:inherit;border-radius:3px;padding:.06em .28em;font-weight:700}
-.msg p+p{margin-top:12px;color:#fff;font-size:16px}
-/* 4 pix */
-.pix{display:flex;gap:clamp(18px,2.4vw,34px);align-items:end;justify-content:flex-end}
-.pix svg{width:clamp(128px,15vw,206px);aspect-ratio:1;height:auto;border-radius:4px;flex:none}
-.pix strong{display:block;font:900 clamp(44px,6vw,88px)/.95 var(--tit);letter-spacing:-.05em;color:var(--mergulho)}
-.pix span{color:var(--tinta);font-weight:600}
-/* 5 check-in */
-.foto-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px}
-.foto-c figure{background:#fff;padding:10px 10px 12px;border-radius:4px;rotate:-2.5deg;font-weight:600;font-size:15px}
-.foto-c figure svg{width:100%;height:auto;aspect-ratio:1.12;background:var(--turq);margin-bottom:10px;border-radius:2px}
-.foto-c li{padding:11px 0;border-top:2px solid rgba(18,41,59,.18);color:var(--tinta);font-weight:600}
-.foto-c li small{display:block;font-size:15px;font-weight:400;color:var(--tinta)}
-/* 6 agenda */
-.regua{display:grid;gap:8px}
-.regua .l{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;height:clamp(96px,10vw,136px)}
-.regua .l>*{border-radius:4px;padding:10px 12px;font:700 15px/1.25 var(--sans);overflow:hidden;background:#fff;color:var(--mergulho)}
-.regua .l small{display:block;font-weight:500;color:var(--cinza)}
-.regua .l .al{padding-inline:5px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px);color:#fff}
-.regua .l .liv{background:none;outline:2px dashed #fff;outline-offset:-2px;color:#fff}.regua .l .liv small{color:#fff}
-.regua .h{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));font:600 14px var(--sans);color:#D3E0EA}
-/* 7 caixa */
-.cx strong{display:block;font:900 clamp(50px,7.4vw,108px)/.95 var(--tit);letter-spacing:-.055em;color:var(--mergulho)}
-.cx .b{display:flex;gap:4px;height:58px;margin:20px 0 10px}
-.cx .b i{border-radius:4px;background:var(--mergulho)}.cx .b i:nth-child(2){background:var(--turq-t)}.cx .b i:nth-child(3){background:#fff}
-.cx dl{display:flex;flex-wrap:wrap;gap:4px 28px;color:var(--tinta);font-weight:600}
-.cx dl div{display:flex;gap:8px}
-/* 8 sumidos */
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sum li{background:#fff;border-radius:4px;overflow:hidden;font-size:16px;color:var(--cinza)}
-.sum svg{width:100%;height:auto;aspect-ratio:1.15}
-.sum div{padding:12px 14px 14px}.sum b{display:block;font:800 21px/1.2 var(--tit);color:var(--mergulho)}
-.ex{font-size:15px;color:var(--cinza);margin-top:40px}
-@media(max-width:1000px){.dores-g{grid-template-columns:minmax(0,1fr)}.dores-i{position:static}.dores-i ol{display:none}}
-@media(max-width:620px){.sol{grid-template-columns:minmax(0,1fr)}.painel{min-height:390px;margin-inline:calc(-1*var(--lado) + 8px);padding:24px 20px}.lemb .ficha:nth-child(2){margin:0}.regua .l{grid-template-columns:none;height:auto}.regua .l>*{grid-column:auto!important;display:flex;justify-content:space-between}.regua .l small{display:inline}.regua .h{display:none}.pix{flex-direction:row-reverse;justify-content:space-between}.pix strong{font-size:46px}.pix svg{width:118px}.sum{gap:8px}.sum div{padding:10px}.sum{font-size:15px}.sum b{font-size:18px}.thor{position:relative;min-height:250px}.thor svg{width:250px;margin-left:-46px}.thor ul{position:absolute;right:0;bottom:0}.thor li:first-child{font-size:17px}}
+.sol{background:var(--claro)}
+.lista{margin-top:clamp(36px,4vw,60px)}
+.lista>li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 270px;gap:12px clamp(24px,4vw,56px);align-items:center;padding:30px 0;border-top:1px solid #CFD8E0;min-height:172px}
+.lista .p{color:var(--cinza);font-size:19px;line-height:1.35}
+.lista h3{font-size:clamp(22px,2vw,27px)}
+.lista h3+p{color:var(--cinza);margin-top:6px;max-width:30em}
+.art{justify-self:end;width:100%}
+.bl{background:#fff;border-radius:var(--r);padding:14px 16px;font-size:16px;line-height:1.4}
+.bl b{display:block;font-size:18px}.bl small{font-size:15px;color:var(--cinza)}
+.bal{border-radius:18px 18px 4px 18px;background:var(--mergulho);color:#fff}
+.a-pix{display:flex;align-items:center;gap:18px}.a-pix svg{width:104px;height:104px;border-radius:10px;flex:none}
+.a-pix b,.a-cx b{font-size:32px;font-weight:700;letter-spacing:-.035em;line-height:1.1;display:block}
+.art small{color:var(--cinza);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:16px}
+.tags span:first-child{background:#C9291C;color:#fff}
+.a-foto{display:flex;gap:16px;align-items:center;line-height:1.4}.a-foto svg{width:104px;height:104px;border-radius:var(--r);background:var(--turq);flex:none}
+.dia{display:grid;grid-template-columns:2fr 2fr 1fr 2fr;gap:4px;height:64px;font-weight:600;font-size:15px}
+.dia span{background:var(--mergulho);color:#fff;border-radius:8px;padding:8px 10px}.dia span:nth-child(3){background:#CFD8E0}.dia span:nth-child(4){background:none;border:2px dashed var(--turq-t);color:var(--turq-t);padding:6px 8px}
+.a-cx i{display:flex;gap:3px;height:12px;margin:10px 0 8px}.a-cx i u{border-radius:4px;background:var(--mergulho);width:60%}.a-cx i u+u{background:var(--turq);width:28%}.a-cx i u+u+u{background:#B9C6D1;width:12%}
+.a-sum{display:grid;gap:8px}.a-sum div{display:flex;align-items:center;gap:12px;font-weight:600}.a-sum svg{width:44px;height:44px;border-radius:50%;background:#fff;flex:none}.a-sum small{margin-left:auto;font-weight:400}
+.ex{color:var(--cinza);font-size:15px;border-top:1px solid #CFD8E0;padding-top:20px}
+@media(max-width:980px){.lista>li{grid-template-columns:minmax(0,1fr) 250px}.lista .p{grid-column:1/-1}}
+@media(max-width:680px){.lista>li{grid-template-columns:minmax(0,1fr);padding:26px 0 30px}.lista .p{font-size:17px}.lista h3{font-size:24px}.art{justify-self:start;margin-top:10px;max-width:310px}}
 </style>
-<section class="secao" id="dores">
-  <div class="wrap dores-g">
-    <div class="dores-i">
-      <h2>Se você vive de banho e tosa, já passou por isso.</h2>
-      <p class="lead">Cada função do VaptPet existe para resolver um aperto do seu dia. Veja o que ele faz em cada um.</p>
-      <ol id="indice">
-        <li><a href="#d-falta">Cliente que falta</a></li>
-        <li><a href="#d-mordida">Mordida de surpresa</a></li>
-        <li><a href="#d-telefone">Telefone que não para</a></li>
-        <li><a href="#d-pix">Pix errado</a></li>
-        <li><a href="#d-culpa">Reclamação sem prova</a></li>
-        <li><a href="#d-agenda">Agenda furada</a></li>
-        <li><a href="#d-caixa">Caderno e calculadora</a></li>
-        <li><a href="#d-sumiu">Cliente que sumiu</a></li>
-      </ol>
-      <div class="acoes"><a class="btn js-zap" data-origem="Como funciona" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a></div>
-    </div>
-    <div>
-      <article class="dor" id="d-falta">
-        <div class="painel" style="--c:var(--coral-c)"><blockquote>“Reservei a manhã e o cliente esqueceu.”</blockquote>
-          <div class="cena"><div class="lemb"><div class="ficha"><span class="qd">1 dia antes</span><span><b class="gr">Banho da Mel</b>Amanhã às 09:00, no Espaço Patinhas</span></div><div class="ficha"><span class="qd">2 horas antes</span><span><b class="gr">Banho da Mel</b>Hoje às 09:00, no Espaço Patinhas</span></div></div></div></div>
-        <div class="sol"><h3>O lembrete vai para a agenda do tutor</h3><p>O horário fica na agenda do celular dele: Google, iPhone ou Outlook. Sem cadastro e sem aplicativo para o tutor baixar.</p></div>
-      </article>
-      <article class="dor" id="d-mordida">
-        <div class="painel" style="--c:var(--ouro-c)"><blockquote>“Só descobri que ele morde quando mordeu.”</blockquote>
-          <div class="cena"><div class="thor"><svg aria-hidden="true"><use href="#p-thor"/></svg><ul><li>Pode morder</li><li>Não tosar</li><li>Vacina vencida</li></ul></div></div></div>
-        <div class="sol"><h3>Alerta antes de pegar o pet</h3><p>Reativo, “não tosar” e vacina vencida aparecem em destaque para quem vai atender. E a sua nota sobre o pet, como “tem medo do secador”, vem junto, como um recado.</p></div>
-      </article>
-      <article class="dor" id="d-telefone">
-        <div class="painel" style="--c:var(--mergulho);--tx:#fff"><blockquote>“Tô com a mão molhada e o telefone não para: ‘já tá pronto?’”</blockquote>
-          <div class="cena"><div class="msg"><p class="ficha">Oi, <mark>Vera</mark>! A <mark>Mel</mark> já está <mark>prontinha</mark> e <mark>cheirosa</mark>.</p><p>O app preenche o que está em amarelo. Você só toca em enviar.</p></div></div></div>
-        <div class="sol"><h3>Tutor avisado com um toque</h3><p>A mensagem sai montada no seu WhatsApp, com o nome do pet e a concordância certa: pronta ou pronto. A confirmação do horário também.</p></div>
-      </article>
-      <article class="dor" id="d-pix">
-        <div class="painel" style="--c:var(--turq-c)"><blockquote>“Digitei a chave errada e o Pix não caiu.”</blockquote>
-          <div class="cena"><div class="pix"><div><span>Banho da Mel</span><strong>R$ 85</strong><span>QR Code ou copia e cola</span></div><svg aria-hidden="true"><use href="#qr"/></svg></div></div></div>
-        <div class="sol"><h3>Pix com o valor certo</h3><p>QR Code e copia e cola já com o valor do atendimento. Desconto em reais ou em porcentagem, troco calculado e pagamento em duas formas.</p></div>
-      </article>
-      <article class="dor" id="d-culpa">
-        <div class="painel" style="--c:var(--coral)"><blockquote style="color:var(--noite)">“A tutora disse que o machucado foi aqui.”</blockquote>
-          <div class="cena"><div class="foto-c"><figure><svg viewBox="40 40 320 286" aria-hidden="true"><use href="#p-bob" width="400" height="400"/></svg>Bob, entrada às 08:27</figure><ul><li>Nós atrás da orelha</li><li>Machucado na pata<small>Registrado na chegada</small></li><li>Sem pulgas</li></ul></div></div></div>
-        <div class="sol"><h3>Check-in com foto</h3><p>Foto de entrada e observações (nós, pulgas, machucados) registradas na hora. Se o tutor perguntar depois, está tudo lá.</p></div>
-      </article>
-      <article class="dor" id="d-agenda">
-        <div class="painel" style="--c:var(--turq-t);--tx:#fff"><blockquote>“Encaixei um e atrasei todo mundo.”</blockquote>
-          <div class="cena"><div class="regua" role="img" aria-label="Exemplo de dia: Mel das 8 às 10, Bob das 10 às 12, almoço, horário livre das 13 às 15 e Nina das 15 às 18"><div class="l"><span style="grid-column:span 2">Mel <small>Banho</small></span><span style="grid-column:span 2">Bob <small>Banho e tosa</small></span><span class="al">Almoço</span><span class="liv" style="grid-column:span 2">Livre <small>Cabe um banho P</small></span><span style="grid-column:span 3">Nina <small>Tosa na tesoura</small></span></div><div class="h" aria-hidden="true"><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div></div></div></div>
-        <div class="sol"><h3>Só oferece horário que cabe</h3><p>O app conhece a duração de cada serviço, o almoço, as folgas e o deslocamento da van. Quer encaixar mesmo assim? Ele avisa quem vai ser afetado.</p></div>
-      </article>
-      <article class="dor" id="d-caixa">
-        <div class="painel" style="--c:var(--ouro-c)"><blockquote>“Trabalhei o dia todo e não sei quanto entrou.”</blockquote>
-          <div class="cena cx"><strong>R$ 940</strong><div class="b" aria-hidden="true"><i style="width:60%"></i><i style="width:28%"></i><i style="width:12%"></i></div><dl><div><dt>Pix</dt><dd>R$ 564</dd></div><div><dt>Cartão</dt><dd>R$ 263</dd></div><div><dt>Dinheiro</dt><dd>R$ 113</dd></div></dl></div></div>
-        <div class="sol"><h3>Caixa fechado em segundos</h3><p>Quanto entrou no dia, na semana e no mês, separado por forma de pagamento, e quantos pets você atendeu. Sem caderno, sem planilha.</p></div>
-      </article>
-      <article class="dor" id="d-sumiu">
-        <div class="painel" style="--c:var(--mergulho);--tx:#fff"><blockquote>“A cliente parou de vir e eu nem percebi.”</blockquote>
-          <div class="cena"><ul class="sum"><li><svg viewBox="40 30 320 278" style="background:var(--turq)" aria-hidden="true"><use href="#p-nina" width="400" height="400"/></svg><div><b>Nina</b>há 74 dias</div></li><li><svg viewBox="40 30 320 278" style="background:var(--coral)" aria-hidden="true"><use href="#p-bob" width="400" height="400"/></svg><div><b>Bob</b>há 68 dias</div></li><li><svg viewBox="20 40 360 313" style="background:var(--ouro-c)" aria-hidden="true"><use href="#p-mel" width="400" height="400"/></svg><div><b>Mel</b>há 61 dias</div></li></ul></div></div>
-        <div class="sol"><h3>Quem sumiu, em uma lista</h3><p>Você vê quem parou de vir e chama de volta no WhatsApp antes que vá para o concorrente. E o retorno de 7, 15 ou 30 dias já sai marcado.</p></div>
-      </article>
-      <p class="ex">Nomes, valores e situações são exemplos.</p>
-    </div>
-  </div>
-</section>
+<section class="secao sol" id="solucoes"><div class="wrap">
+  <h2>O problema do dia a dia. E como o VaptPet resolve.</h2>
+  <ul class="lista">
+    <li><p class="p">O cliente esquece o horário</p><div><h3>Lembrete na agenda do tutor</h3><p>Aviso 1 dia e 2 horas antes, no celular dele. Sem cadastro e sem aplicativo para baixar.</p></div><div class="art bl" aria-hidden="true"><small>Amanhã</small><b>09:00, banho da Mel</b><small>Espaço Patinhas</small></div></li>
+    <li><p class="p">O telefone não para: “já está pronto?”</p><div><h3>Tutor avisado com um toque</h3><p>A mensagem sai montada no seu WhatsApp, com o nome do pet. Você só toca em enviar.</p></div><div class="art bl bal" aria-hidden="true">Oi, Vera! A Mel já está prontinha e cheirosa.</div></li>
+    <li><p class="p">Pix com chave ou valor errado</p><div><h3>Pix com o valor certo</h3><p>QR Code e copia e cola do atendimento. Com desconto, troco e pagamento em duas formas.</p></div><div class="art a-pix" aria-hidden="true"><svg><use href="#qr"/></svg><span><b>R$ 85</b><small>Banho da Mel</small></span></div></li>
+    <li><p class="p">Mordida de surpresa</p><div><h3>Alerta antes de pegar o pet</h3><p>Reativo, “não tosar”, vacina vencida e a sua nota sobre o pet aparecem em destaque.</p></div><div class="art tags" aria-hidden="true"><span>Pode morder</span><span>Não tosar</span><span>Medo do secador</span></div></li>
+    <li><p class="p">“Esse machucado foi aí”</p><div><h3>Check-in com foto</h3><p>Foto de entrada e observações de nós, pulgas e machucados. Se o tutor perguntar, está tudo lá.</p></div><div class="art a-foto" aria-hidden="true"><svg viewBox="40 40 320 320"><use href="#p-bob" width="400" height="400"/></svg><span><strong>Bob, 08:27</strong><br><small>Machucado na pata, já na chegada</small></span></div></li>
+    <li><p class="p">Um encaixe que atrasa o dia todo</p><div><h3>Agenda que só oferece o que cabe</h3><p>Respeita a duração do serviço, o almoço, as folgas e o deslocamento da van. Encaixe, só com aviso.</p></div><div class="art" aria-hidden="true"><div class="dia"><span>Mel</span><span>Bob</span><span></span><span>Livre</span></div></div></li>
+    <li><p class="p">Caderno e calculadora no fim do dia</p><div><h3>Caixa fechado em segundos</h3><p>Quanto entrou no dia, na semana e no mês, separado por Pix, cartão e dinheiro.</p></div><div class="art a-cx" aria-hidden="true"><b>R$ 940</b><i><u></u><u></u><u></u></i><small>Pix, cartão e dinheiro</small></div></li>
+    <li><p class="p">O cliente some e você nem percebe</p><div><h3>Lista de quem parou de vir</h3><p>Chame de volta no WhatsApp. E o retorno de 7, 15 ou 30 dias já sai marcado.</p></div><div class="art a-sum" aria-hidden="true"><div><svg><use href="#p-nina"/></svg>Nina<small>há 74 dias</small></div><div><svg><use href="#p-bob"/></svg>Bob<small>há 68 dias</small></div></div></li>
+  </ul>
+  <p class="ex">Nomes e valores são exemplos.</p>
+  <div class="acoes" style="margin-top:20px"><a class="btn js-zap" data-origem="Como funciona" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a></div>
+</div></section>
 
-<!-- 3 CAMPOS -->
+<!-- SIMPLES + FUNÇÕES -->
 <style>
-.campos{background:var(--turq-c)}
-.campos .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:center}
-.campos .lead{margin-top:20px;color:var(--tinta)}
-.campos dl{background:#fff;border-radius:var(--r);padding:12px 28px 28px}
-.campos dl div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;border-bottom:2px solid var(--mergulho);padding:18px 0 10px}
-.campos dt{font-size:16px;color:var(--cinza)}
-.campos dd{font:800 clamp(24px,2.3vw,32px)/1.2 var(--tit);letter-spacing:-.02em;color:var(--mergulho)}
-.campos dl .ag{display:block;border:0;margin-top:22px;padding:16px 20px;background:var(--mergulho);border-radius:4px}.campos dl .ag dd{color:#fff;font-size:20px}
-
-.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,3vw,48px);margin-top:12px}
-.nums b{display:block;font:900 clamp(34px,4vw,58px)/1 var(--tit);letter-spacing:-.04em;color:var(--mergulho)}
-.nums span{display:block;margin-top:6px}
-@media(max-width:900px){.campos .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.campos dl{padding:6px 20px 20px}.campos dl div{grid-template-columns:96px 1fr}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
+.nums b{display:block;font-size:clamp(34px,3.8vw,52px);letter-spacing:-.04em;line-height:1.05;color:var(--mergulho)}
+.nums span{color:var(--cinza)}
+.fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,4vw,56px);margin-top:clamp(64px,7vw,104px);padding-top:clamp(40px,4vw,60px);border-top:1px solid var(--fio)}
+.fs li{padding:6px 0;line-height:1.4;color:var(--cinza)}
+.fs h3{margin-bottom:10px}
+.fs em{font-style:normal;font-weight:700;font-size:14px;color:var(--turq-t);white-space:nowrap}
+@media(max-width:860px){.nums,.fs{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.fs{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
-<section class="secao campos" id="por-que">
-  <div class="wrap">
-    <div><h2>Feito para quem dá banho e tosa, não para quem preenche formulário.</h2>
-    <p class="lead">Sistema genérico pede RG, profissão e data de nascimento do tutor enquanto o cachorro espera molhado na mesa. No VaptPet, três informações bastam para agendar. Espécie, sexo e porte você escolhe com um toque, e a ficha avisa o que falta para completar no tempo livre.</p></div>
-    <dl><div><dt>Tutor</dt><dd>Vera</dd></div><div><dt>WhatsApp</dt><dd>(11) 91234-5678</dd></div><div><dt>Pet</dt><dd>Mel</dd></div><div class="ag"><dt class="sr">Resultado</dt><dd>Agendado para amanhã, 09:00</dd></div></dl>
-    <ul class="nums"><li><b>3 campos</b><span>para cadastrar tutor e pet</span></li><li><b>1 toque</b><span>para cada etapa do atendimento</span></li><li><b>6 etapas</b><span>do agendamento à entrega</span></li><li><b>0 papel</b><span>agenda, ficha e caixa no celular</span></li></ul>
+<section class="secao" id="funcoes"><div class="wrap">
+  <h2>Simples para usar com a mão molhada.</h2>
+  <p class="lead" style="margin-top:18px">Sistema genérico pede RG, profissão e data de nascimento do tutor. No VaptPet, bastam tutor, WhatsApp e pet para agendar.</p>
+  <ul class="nums"><li><b>3 campos</b><span>para cadastrar tutor e pet</span></li><li><b>1 toque</b><span>para cada etapa do atendimento</span></li><li><b>6 etapas</b><span>do agendamento à entrega</span></li><li><b>0 papel</b><span>agenda, ficha e caixa no celular</span></li></ul>
+  <div class="fs">
+    <div><h3>Agenda</h3><ul><li>Horários livres e encaixe</li><li>Mês inteiro num olhar <em>Novo</em></li><li>Agendar com o polegar <em>Novo</em></li><li>Folgas e bloqueios</li><li>Retorno automático</li></ul></div>
+    <div><h3>Atendimento</h3><ul><li>Check-in com foto</li><li>Alertas e nota do pet <em>Novo</em></li><li>Tosa preferida</li><li>Histórico de cada pet</li><li>Desfazer na hora <em>Novo</em></li></ul></div>
+    <div><h3>Dinheiro</h3><ul><li>Pix com QR Code</li><li>Desconto e troco <em>Novo</em></li><li>Duas formas de pagamento <em>Novo</em></li><li>Caixa do dia, semana e mês</li><li>Painel do negócio</li></ul></div>
+    <div><h3>Do seu jeito</h3><ul><li>Seu nome e seu logo</li><li>Preço por espécie e porte</li><li>Loja, domicílio ou van</li><li>Cão e gato</li><li>Modo claro e escuro <em>Novo</em></li></ul></div>
   </div>
-</section>
-
-<!-- UM DIA -->
-<style>
-.dia .cab{display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end;justify-content:space-between}
-.dia h2{max-width:12em}
-.dia .set{display:flex;gap:8px}
-.dia .set button{width:52px;height:52px;border-radius:var(--r);border:2px solid var(--mergulho);background:none;color:var(--mergulho);cursor:pointer;display:grid;place-items:center}
-.dia .set button:hover{background:var(--mergulho);color:#fff}
-.fita{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(var(--lado),calc((100vw - 1400px)/2 + var(--lado)));padding-inline:max(var(--lado),calc((100vw - 1400px)/2 + var(--lado)));margin-top:44px;scrollbar-width:thin;padding-bottom:20px}
-.fita li{flex:0 0 min(320px,78vw);scroll-snap-align:start;border-top:6px solid var(--mergulho);padding:20px 32px 0 0;position:relative}
-.fita li:nth-child(n+2):nth-child(-n+4){border-color:var(--turq)}.fita li:nth-child(n+5):nth-child(-n+7){border-color:var(--coral)}
-.fita b{display:block;font:900 clamp(46px,4.2vw,62px)/1 var(--tit);letter-spacing:-.05em;color:var(--mergulho);font-feature-settings:"tnum"}
-.fita h3{margin:16px 0 6px}.fita p{color:var(--cinza)}
-</style>
-<section class="secao dia" id="um-dia">
-  <div class="wrap cab"><h2>Um dia com o VaptPet. Do lembrete ao caixa fechado.</h2>
-    <div class="set"><button type="button" id="ant" aria-label="Voltar na linha do dia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="prox" aria-label="Avançar na linha do dia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-  <ol class="fita" id="fita" tabindex="0" aria-label="Linha do tempo de um dia de trabalho">
-    <li><b>Véspera</b><h3>O tutor é lembrado</h3><p>O horário vai para a agenda do celular dele, com aviso 1 dia e 2 horas antes. Menos falta, menos horário perdido.</p></li>
-    <li><b>07:50</b><h3>Você abre o dia sabendo tudo</h3><p>Quem vem, o que vai fazer e qual pet pede cuidado, antes do primeiro cliente chegar.</p></li>
-    <li><b>08:27</b><h3>Check-in com foto</h3><p>Foto de entrada e observações registradas na hora.</p></li>
-    <li><b>08:31</b><h3>Mãos no pet, não no celular</h3><p>Um toque e o atendimento começa. Tosa preferida e cuidados do pet sempre à vista.</p></li>
-    <li><b>10:05</b><h3>“A Mel está pronta!”</h3><p>A mensagem sai montada no seu WhatsApp. É só tocar em enviar.</p></li>
-    <li><b>10:20</b><h3>Pix com o valor certo</h3><p>Sem digitar chave, sem errar centavo.</p></li>
-    <li><b>10:21</b><h3>O próximo banho já fica marcado</h3><p>Cliente de 7, 15 ou 30 dias sai com o retorno agendado, sem você lembrar.</p></li>
-    <li><b>18:00</b><h3>Caixa fechado em segundos</h3><p>Quanto entrou, em Pix, dinheiro ou cartão, e quantos pets você atendeu.</p></li>
-  </ol>
-</section>
-
-<!-- FUNÇÕES -->
-<style>
-.func{--bg:var(--noite);--tx:#B9CAD7;--ti:#fff;--fi:rgba(255,255,255,.2);--as:#4FCFDD;background:var(--bg);color:var(--tx);transition:background .6s,color .6s}
-.func.claro{--bg:var(--porcelana);--tx:var(--cinza);--ti:var(--mergulho);--fi:var(--fio);--as:var(--turq-t)}
-.func h2,.func h3{color:var(--ti);transition:color .6s}.func .lead{color:inherit}
-.func :focus-visible{outline-color:var(--ti)}
-.func .cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(32px,6vw,104px);align-items:end}
-.modo{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:20px;border:2px solid var(--ti);border-radius:var(--r);overflow:hidden}
-.modo button{min-height:48px;padding:0 26px;border:0;background:none;color:var(--ti);font:700 16px var(--sans);cursor:pointer;transition:background .3s,color .3s}
-.modo [aria-pressed=true]{background:var(--ti);color:var(--bg)}
-.func-g{columns:3 300px;column-gap:clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,76px)}
-.func-g section{break-inside:avoid;padding-bottom:44px}
-.func-g h3{font-size:27px;padding-bottom:14px;border-bottom:3px solid var(--as)}
-.func-g li{padding:11px 0;border-bottom:1px solid var(--fi);line-height:1.4}
-.func-g li b{color:var(--ti);font-weight:700;transition:color .6s}
-.func-g em{font-style:normal;font-weight:700;font-size:14px;color:var(--as);margin-left:6px}
-@media(max-width:900px){.func .cab{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="secao func" id="funcoes">
-  <div class="wrap">
-    <div class="cab"><h2>Tudo o que o app faz por você.</h2>
-      <div><p class="lead">E sem cansar a vista: agora o VaptPet tem modo claro e modo escuro. Experimente aqui.</p><div class="modo" role="group" aria-label="Aparência desta seção"><button type="button" data-modo="claro" aria-pressed="false">Claro</button><button type="button" data-modo="escuro" aria-pressed="true">Escuro</button></div></div></div>
-    <div class="func-g">
-      <section><h3>Agenda</h3><ul><li><b>Horários livres</b> que respeitam duração, almoço e folgas</li><li><b>Mês inteiro</b> com o número de pets em cada dia <em>Novo</em></li><li><b>Botão Agendar</b> no centro, na altura do polegar <em>Novo</em></li><li><b>Encaixe</b> com aviso de conflito</li><li><b>Folga bloqueada</b> mostra quem remarcar</li><li><b>Retorno</b> de 7, 15 ou 30 dias marcado sozinho</li></ul></section>
-      <section><h3>Atendimento</h3><ul><li><b>6 etapas</b>, um toque em cada uma</li><li><b>Check-in</b> com foto e observações</li><li><b>Alertas</b> de reativo, “não tosar” e vacina vencida</li><li><b>Nota do pet</b> em destaque, como um recado <em>Novo</em></li><li><b>Desfazer</b> na hora se tocar errado <em>Novo</em></li><li><b>Histórico</b> com visitas, frequência e tosa preferida</li></ul></section>
-      <section><h3>Tutor</h3><ul><li><b>Confirmação e “está pronto”</b> montados no seu WhatsApp</li><li><b>Lembrete</b> na agenda do celular dele</li><li><b>Copia e cola do Pix</b> direto na conversa</li><li><b>Clientes sumidos</b> em uma lista</li></ul></section>
-      <section><h3>Dinheiro</h3><ul><li><b>Pix</b> com QR Code e valor do atendimento</li><li><b>Desconto, troco e duas formas</b> de pagamento <em>Novo</em></li><li><b>Caixa</b> do dia, da semana e do mês</li><li><b>Entradas e saídas avulsas</b> do dia <em>Novo</em></li><li><b>Painel</b> com os números do negócio</li></ul></section>
-      <section><h3>Do seu jeito</h3><ul><li><b>Seu nome e seu logo</b> no topo</li><li><b>Preço por espécie e porte</b>, cão e gato, do P ao GG</li><li><b>Reajuste</b> da tabela inteira em segundos</li><li><b>Loja, domicílio ou van</b>, com tempo de deslocamento</li><li><b>Claro ou escuro</b>, ou como estiver o celular <em>Novo</em></li></ul></section>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM + CONFIANÇA -->
-<style>
-.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
-.quem article{background:var(--c);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(430px,40vw,600px);padding:clamp(28px,3vw,48px) clamp(20px,3vw,48px) 0;overflow:hidden}
-.quem h3{color:var(--noite);font-size:clamp(27px,2.6vw,40px);line-height:1.05;letter-spacing:-.03em}
-.quem p{margin-top:12px;color:var(--tinta);max-width:24em}
-.quem svg{width:min(330px,96%);aspect-ratio:1;height:auto;margin:24px auto 0;flex:none}
-@media(max-width:900px){.quem{grid-template-columns:minmax(0,1fr)}.quem article{min-height:0}.quem svg{width:260px}}
-.conf .wrap>h2{max-width:14em}
-.conf dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,72px)}
-.conf dt{font:800 23px/1.2 var(--tit);letter-spacing:-.015em;color:var(--mergulho)}
-.conf dd{margin-top:6px;color:var(--cinza)}
-@media(max-width:900px){.conf dl{grid-template-columns:1fr 1fr}}@media(max-width:560px){.conf dl{grid-template-columns:minmax(0,1fr);gap:24px}}
-</style>
-<section class="quem" id="sua-marca" aria-label="Para quem é o VaptPet">
-  <article style="--c:var(--turq)"><div><h3>Groomer que faz tudo sozinho</h3><p>Botões grandes, para quem está com a mão molhada e o pet na mesa. Toque em vez de digitar.</p></div><svg aria-hidden="true"><use href="#p-mel"/><use href="#espuma"/></svg></article>
-  <article style="--c:#F6CF6B"><div><h3>Quem atende na van ou em domicílio</h3><p>O VaptPet reserva o tempo do deslocamento e não deixa um atendimento atropelar o outro.</p></div><svg aria-hidden="true"><use href="#p-nina"/></svg></article>
-  <article style="--c:var(--coral)"><div><h3>Dono da loja do bairro</h3><p>Seu nome, seus preços e o caixa na mão. Quem abre o VaptPet todo dia vê o seu negócio, não o nosso.</p></div><svg aria-hidden="true"><use href="#p-bob"/></svg></article>
-</section>
-<section class="secao conf" id="confianca">
-  <div class="wrap">
-    <h2>Seus clientes são o seu negócio. A gente cuida deles como tal.</h2>
-    <dl>
-      <div><dt>Backup todo dia</dt><dd>Cópia de segurança diária e criptografada de todos os seus dados.</dd></div>
-      <div><dt>LGPD levada a sério</dt><dd>Cada negócio só enxerga os próprios clientes. Termos de Uso e Política de Privacidade claros.</dd></div>
-      <div><dt>Seus dados são seus</dt><dd>Exporte clientes, pets e atendimentos em planilha quando quiser.</dd></div>
-      <div><dt>Sem fidelidade</dt><dd>Assinatura mensal. Ficou porque gostou, não por contrato.</dd></div>
-      <div><dt>Suporte de gente</dt><dd>Dúvida? Chame no WhatsApp e fale com uma pessoa, não com um robô.</dd></div>
-      <div><dt>Empresa de verdade por trás</dt><dd>O VaptPet é um produto da JDE Tecnologia, de Londrina (PR), especialista em sistemas.</dd></div>
-    </dl>
-  </div>
-</section>
+</div></section>
 
 <!-- COMEÇAR -->
 <style>
-.com .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,104px);align-items:center}
-.trinta{background:var(--coral);color:var(--noite);border-radius:var(--r);padding:clamp(24px,3vw,48px);aspect-ratio:1/1.02;display:flex;flex-direction:column;justify-content:space-between}
-.trinta b{font:900 clamp(190px,25vw,400px)/.76 var(--tit);letter-spacing:-.085em;margin-left:-.04em;padding-top:.05em}
-.trinta span{font:800 clamp(30px,3.2vw,50px)/1.02 var(--tit);letter-spacing:-.03em}
-.com .lead{margin-top:20px}
-.passos{margin-top:30px;counter-reset:p}
-.passos li{counter-increment:p;display:grid;grid-template-columns:52px minmax(0,1fr);padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
-.passos li::before{content:counter(p);font:900 32px/1 var(--tit);color:#6FDCE8}
-.passos h3{font-size:20px}
-@media(max-width:900px){.com .wrap{grid-template-columns:minmax(0,1fr)}.trinta{aspect-ratio:auto;gap:30px}}
+.com{background:var(--mergulho);color:#D3E0EA}
+.com :focus-visible{outline-color:#fff}
+.com h2{color:#fff;max-width:13em}
+.com .lead{color:#D3E0EA;margin-top:18px}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,4vw,48px);margin-top:clamp(40px,5vw,68px);counter-reset:p}
+.passos li{counter-increment:p}
+.passos li::before{content:counter(p);display:block;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.04em;color:#6FDCE8;margin-bottom:14px}
+.passos h3{color:#fff;margin-bottom:4px}
+@media(max-width:860px){.passos{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.passos{grid-template-columns:minmax(0,1fr);gap:22px}.passos li{display:grid;grid-template-columns:44px 1fr}.passos li::before{font-size:32px;margin:0}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,60px)}
+.seg dt{font-weight:700;font-size:19px;letter-spacing:-.01em}.seg dd{color:var(--cinza);margin-top:4px}
+@media(max-width:860px){.seg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.seg{grid-template-columns:minmax(0,1fr);gap:22px}}
 </style>
-<section class="secao escuro com" id="comecar">
-  <div class="wrap">
-    <p class="trinta"><b>30</b><span>dias grátis, sem cartão.</span></p>
-    <div>
-      <h2>Comece agora e garanta a condição de lançamento.</h2>
-      <p class="lead">Use o VaptPet por 30 dias no seu dia a dia, sem pagar nada. Quem começa agora ganha uma condição especial na assinatura, que vale só para os primeiros clientes.</p>
-      <ol class="passos">
-        <li><div><h3>Chame no WhatsApp</h3>Conte rapidinho como é o seu banho e tosa.</div></li>
-        <li><div><h3>Veja funcionando</h3>A gente mostra o VaptPet no seu celular, com o seu tipo de atendimento.</div></li>
-        <li><div><h3>Use 30 dias grátis</h3>Agenda, atendimento, WhatsApp e caixa, com a cara do seu negócio.</div></li>
-        <li><div><h3>Garanta a condição de lançamento</h3>Gostou? A condição especial é sua.</div></li>
-      </ol>
-      <div class="acoes"><a class="btn js-zap" data-origem="Lançamento" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Garantir no WhatsApp</a><a class="fio-link js-zap" data-origem="Lançamento - número" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">(43) 99951-1143</a></div>
-    </div>
-  </div>
-</section>
+<section class="secao com" id="comecar"><div class="wrap">
+  <h2>30 dias grátis, sem cartão. E condição de lançamento para quem começa agora.</h2>
+  <p class="lead">Use no seu dia a dia sem pagar nada. A condição especial na assinatura vale só para os primeiros clientes.</p>
+  <ol class="passos">
+    <li><div><h3>Chame no WhatsApp</h3>Conte como é o seu banho e tosa.</div></li>
+    <li><div><h3>Veja funcionando</h3>A gente mostra o app no seu celular.</div></li>
+    <li><div><h3>Use 30 dias grátis</h3>Com a cara do seu negócio.</div></li>
+    <li><div><h3>Garanta a condição</h3>Gostou? A condição especial é sua.</div></li>
+  </ol>
+  <div class="acoes"><a class="btn js-zap" data-origem="Lançamento" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Garantir no WhatsApp</a><a class="fio-link js-zap" data-origem="Lançamento - número" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">(43) 99951-1143</a></div>
+</div></section>
+
+<section class="secao" id="confianca" style="padding-bottom:0"><div class="wrap">
+  <h2>Seus dados seguros. Sem letra miúda.</h2>
+  <dl class="seg">
+    <div><dt>Backup todo dia</dt><dd>Cópia diária e criptografada de todos os seus dados.</dd></div>
+    <div><dt>LGPD levada a sério</dt><dd>Cada negócio só enxerga os próprios clientes.</dd></div>
+    <div><dt>Seus dados são seus</dt><dd>Exporte tudo em planilha quando quiser.</dd></div>
+    <div><dt>Sem fidelidade</dt><dd>Assinatura mensal. Cancele quando quiser.</dd></div>
+    <div><dt>Suporte de gente</dt><dd>No WhatsApp, com uma pessoa, não com um robô.</dd></div>
+    <div><dt>Empresa por trás</dt><dd>Um produto da JDE Tecnologia, de Londrina (PR).</dd></div>
+  </dl>
+</div></section>
 
 <!-- FAQ -->
 <style>
-.duv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,90px)}
+.duv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px clamp(32px,5vw,80px)}
 .duv{interpolate-size:allow-keywords}
-details{border-top:2px solid var(--mergulho)}details:last-child{border-bottom:2px solid var(--mergulho)}
-details::details-content{height:0;overflow:clip;transition:height .4s var(--curva),content-visibility .4s allow-discrete}
+details{border-top:1px solid var(--fio)}details:last-child{border-bottom:1px solid var(--fio)}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--curva),content-visibility .35s allow-discrete}
 details[open]::details-content{height:auto}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0;font:700 clamp(18px,1.5vw,21px)/1.3 var(--tit);letter-spacing:-.01em;color:var(--mergulho)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-weight:600;font-size:18px;line-height:1.35}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 3px no-repeat,linear-gradient(currentColor,currentColor) 50%/3px 100% no-repeat;transition:rotate .4s var(--curva)}
+summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat;transition:rotate .35s var(--curva)}
 details[open] summary::after{rotate:135deg}
-details p{color:var(--cinza);max-width:42em;padding:0 36px 24px 0}
-@media(max-width:900px){.duv .wrap{grid-template-columns:minmax(0,1fr)}}
+details p{color:var(--cinza);padding:0 36px 22px 0;max-width:42em}
+@media(max-width:860px){.duv .wrap{grid-template-columns:minmax(0,1fr)}}
+.final{text-align:center;background:var(--claro)}
+.final h2{font-size:clamp(40px,6.4vw,84px);letter-spacing:-.045em;line-height:1}
+.final .lead{margin:20px auto 0}.final .acoes{justify-content:center}
+.pe .wrap{padding-block:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px}
+.pe h2{font-size:21px;letter-spacing:-.015em;line-height:1.3}
+.pe .l{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}.pe .fio-link{font-size:16px}
+#copiado{color:var(--turq-t);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.pe .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="secao duv" id="faq">
-  <div class="wrap"><h2>Perguntas frequentes</h2><div class="faq">
+<section class="secao duv" id="faq"><div class="wrap"><h2>Dúvidas</h2><div class="faq">
       <details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O VaptPet abre no navegador do celular. Se preferir, adicione à tela inicial e ele passa a abrir como um aplicativo, sem passar pela loja.</p></details>
       <details><summary>Funciona no meu celular?</summary><p>Funciona em celulares Android e iPhone com navegador atualizado, e também no computador ou tablet.</p></details>
       <details><summary>Quanto custa?</summary><p>Você usa 30 dias grátis, sem cartão. Depois, é uma assinatura mensal por unidade, sem fidelidade. Quem começa agora tem condição de lançamento: <a class="js-zap" data-origem="FAQ preço" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">chame no WhatsApp</a> que a gente explica.</p></details>
@@ -457,58 +261,19 @@ details p{color:var(--cinza);max-width:42em;padding:0 36px 24px 0}
       <details><summary>O VaptPet manda mensagem sozinho para o tutor?</summary><p>O VaptPet monta a mensagem completa e abre no seu WhatsApp; você só toca em enviar. Assim a conversa continua no seu número, do seu jeito. Na confirmação, a mensagem já leva o link para o tutor guardar o horário na agenda do celular.</p></details>
       <details><summary>Serve para pet shop que também vende produtos?</summary><p>Serve para a parte de banho e tosa: agenda, atendimento, aviso ao tutor e recebimento dos serviços. Venda de produtos e estoque não fazem parte do VaptPet.</p></details>
       <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. A conexão é protegida, cada negócio só acessa os próprios dados e é feita uma cópia de segurança criptografada todos os dias. O tratamento dos dados segue a LGPD.</p></details>
-  </div></div>
-</section>
+</div></div></section>
 
-<!-- CTA FINAL + REDES -->
-<style>
-.final{background:var(--turq);overflow:hidden}
-.final .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 40px;align-items:end}
-.final .t{padding-block:clamp(64px,8vw,120px)}
-.final h2{font-size:clamp(52px,8.4vw,132px);line-height:.9;letter-spacing:-.055em;color:var(--noite)}
-.final h2 span{display:block}
-.final .lead{color:var(--noite);margin-top:26px}
-.final .fio-link{text-decoration-color:var(--noite)}
-.final .btn{background:var(--noite);color:#fff}.final .btn:hover{background:var(--mergulho)}
-.final .n{margin-top:16px;font-size:16px;color:var(--noite)}
-.final .mel{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:end}
-.final .mel svg{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:900px){.final .wrap{grid-template-columns:minmax(0,1fr)}.final .t{padding-bottom:20px}.final .mel{width:300px;justify-self:center}}
-.redes .wrap{padding-block:clamp(48px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px clamp(32px,5vw,90px)}
-.redes h2,.adiante h2{font-size:clamp(26px,2.5vw,36px);line-height:1.1}
-.redes p,.adiante p{margin-top:8px;color:var(--cinza)}
-.redes ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 28px}
-.redes li a{display:block;padding:12px 0;border-top:2px solid var(--fio);text-decoration:none;transition:border-color .3s}
-.redes li a:hover{border-color:var(--coral)}
-.redes li b{display:block;font:800 19px/1.3 var(--tit);color:var(--mergulho)}
-.redes li span{color:var(--cinza);font-size:16px}
-@media(max-width:800px){.redes .wrap{grid-template-columns:minmax(0,1fr)}.redes ul{grid-template-columns:1fr 1fr}}
-.adiante{background:var(--porcelana)}
-.adiante .wrap{padding-block:clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;gap:16px 60px;align-items:center;justify-content:space-between}
-.adiante .bts{display:flex;flex-wrap:wrap;gap:4px 30px}
-.adiante #copiado{flex-basis:100%;color:var(--turq-t);font-weight:700;overflow-wrap:anywhere;margin:0}
-.adiante #copiado:empty{display:none}
-</style>
-<section class="final">
-  <div class="wrap">
-    <div class="t"><h2><span>Marcou.</span> <span>Levou.</span> <span>VaptPet!</span></h2>
-    <p class="lead">Agenda organizada, cada pet acompanhado do início ao fim e dinheiro no Pix. Teste 30 dias grátis e garanta a condição de lançamento.</p>
-    <div class="acoes"><a class="btn js-zap" data-origem="Final" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a><a class="fio-link" href="#redes">Siga nas redes</a></div>
-    <p class="n">Fale direto com a gente: (43) 99951-1143</p></div>
-    <div class="mel" aria-hidden="true"><svg><use href="#p-mel"/></svg><svg><use href="#lenco"/></svg></div>
-  </div>
-</section>
+<section class="secao final"><div class="wrap">
+  <h2>Marcou. Levou. VaptPet!</h2>
+  <p class="lead">Agenda organizada, tutor avisado e dinheiro no Pix. Teste 30 dias grátis.</p>
+  <div class="acoes"><a class="btn js-zap" data-origem="Final" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#zap"/></svg>Quero ver funcionando</a></div>
+</div></section>
 </main>
 
-<section class="redes" id="redes"><div class="wrap">
-  <div><h2>Acompanhe o VaptPet de perto.</h2><p>Dicas para o seu banho e tosa e as novidades do app, em todas as redes.</p></div>
-  <ul><li><a href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener"><b>Instagram</b><span>@vaptpet.app</span></a></li><li><a href="https://www.tiktok.com/@vaptpet.app" target="_blank" rel="noopener"><b>TikTok</b><span>@vaptpet.app</span></a></li><li><a href="https://www.facebook.com/vaptpet/" target="_blank" rel="noopener"><b>Facebook</b><span>/vaptpet</span></a></li><li><a href="https://www.threads.com/@vaptpet.app" target="_blank" rel="noopener"><b>Threads</b><span>@vaptpet.app</span></a></li><li><a href="https://www.linkedin.com/company/jdetecnologia" target="_blank" rel="noopener"><b>LinkedIn</b><span>JDE Tecnologia</span></a></li></ul>
+<section class="pe" id="redes"><div class="wrap">
+  <div><h2>Acompanhe o VaptPet</h2><p class="l"><a class="fio-link" href="https://www.instagram.com/vaptpet.app/" target="_blank" rel="noopener">Instagram</a><a class="fio-link" href="https://www.tiktok.com/@vaptpet.app" target="_blank" rel="noopener">TikTok</a><a class="fio-link" href="https://www.facebook.com/vaptpet/" target="_blank" rel="noopener">Facebook</a><a class="fio-link" href="https://www.threads.com/@vaptpet.app" target="_blank" rel="noopener">Threads</a><a class="fio-link" href="https://www.linkedin.com/company/jdetecnologia" target="_blank" rel="noopener">LinkedIn</a></p></div>
+  <div><h2>Conhece alguém que vive de banho e tosa?</h2><p class="l"><a class="fio-link" id="compartilhar-zap" href="https://wa.me/" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="fio-link" id="copiar">Copiar link</button></p><p id="copiado" role="status"></p></div>
 </div></section>
-<aside class="adiante" aria-label="Indique o VaptPet"><div class="wrap">
-  <div><h2>Conhece alguém que vive de banho e tosa?</h2><p>Mande o VaptPet para quem ainda organiza tudo no caderno.</p></div>
-  <div class="bts"><a class="fio-link" id="compartilhar-zap" href="https://wa.me/" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="fio-link" id="copiar">Copiar link</button></div>
-  <p id="copiado" role="status"></p>
-</div></aside>
 <footer class="rodape"><div class="wrap">
   <p>© 2026 VaptPet. Um produto <a href="https://jdetecnologia.com.br" target="_blank" rel="noopener">JDE Tecnologia</a>, de Londrina, PR.</p>
   <nav aria-label="Rodapé"><a class="r js-zap" data-origem="Rodapé" href="https://wa.me/5543999511143?text=Ol%C3%A1%2C%20JDE%20Tecnologia%21%20Vim%20pelo%20site%20do%20VaptPet%20e%20quero%20ver%20o%20app%20funcionando%20no%20meu%20banho%20e%20tosa." target="_blank" rel="noopener">WhatsApp (43) 99951-1143</a><a href="/privacidade/">Política de privacidade</a></nav>
