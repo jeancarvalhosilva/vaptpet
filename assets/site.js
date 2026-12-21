@@ -89,12 +89,12 @@
       sumidos:function(e){var l=qs('div',e),n=qs('n',e),f=function(v){return ''+v};return [A(l,{opacity:[0,1],x:[-28,0]},{type:'spring',stiffness:170,damping:20,delay:M.stagger(.2,{startDelay:.1})}),conta(n[0],1,74,.35,1.1,f),conta(n[1],1,68,.55,1.1,f),A(qs('.ch',e),{opacity:[0,1],scale:[.2,1]},{type:'spring',stiffness:420,damping:13,delay:M.stagger(.18,{startDelay:1.75})})]}
     };
     /* começa quando o exemplo já subiu bem na tela; só volta ao início depois de sair dela por completo */
-    var pecas=qs('[data-arte]').map(function(e){e.style.visibility='hidden';return {e:e,c:[],foi:false}}),armado=false;
+    var pecas=qs('[data-arte]').map(function(e){e.style.visibility='hidden';e.closest('li').classList.add('espera');return {e:e,c:[],foi:false}}),armado=false;
     function encena(){
       armado=false;pecas.forEach(function(p){
         var r=p.e.getBoundingClientRect(),meio=r.top+r.height/2;
-        if(!p.foi&&meio<innerHeight*.76&&r.bottom>70){p.foi=true;p.e.style.visibility='';p.c=ARTE[p.e.dataset.arte](p.e)}
-        else if(p.foi&&(r.bottom<-60||r.top>innerHeight+60)){p.foi=false;p.c.forEach(function(k){k.complete&&k.complete()});p.e.style.visibility='hidden'}
+        if(!p.foi&&meio<innerHeight*.76&&r.bottom>70){p.foi=true;p.e.style.visibility='';p.e.closest('li').classList.remove('espera');p.c=ARTE[p.e.dataset.arte](p.e);if(!/lembrete|mensagem/.test(p.e.dataset.arte))p.c.push(A(p.e,{opacity:[0,1],y:[22,0],scale:[.95,1]},SM))}
+        else if(p.foi&&(r.bottom<-60||r.top>innerHeight+60)){p.foi=false;p.c.forEach(function(k){k.complete&&k.complete()});p.e.style.visibility='hidden';p.e.closest('li').classList.add('espera')}
       })}
     addEventListener('scroll',function(){if(!armado){armado=true;requestAnimationFrame(encena)}},{passive:true});addEventListener('resize',encena);encena();
 
