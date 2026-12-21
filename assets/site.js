@@ -13,6 +13,21 @@
   addEventListener('scroll',function(){if(!marcado){marcado=true;requestAnimationFrame(rolar)}},{passive:true});addEventListener('resize',rolar);rolar();
   tb.addEventListener('click',function(){scrollTo({top:0,behavior:reduz?'auto':'smooth'});document.querySelector('.marca').focus({preventScroll:true})});
 
+  /* animações: cada passo é [fase, classes, duração]; o CSS faz o movimento.
+     Rodam só na tela e param no botão; com "reduzir movimento", fica o quadro final do HTML */
+  function cena(id,passos){
+    var el=$(id),btn=el.parentNode.querySelector('.pausa'),base=el.className.replace(/ f\d/g,''),i=0,t=null,visto=false,parado=false;
+    function mostra(){var p=passos[i];el.dataset.p=p[0];for(var c=base,k=1;k<=p[1];k++)c+=' f'+k;el.className=c}
+    function anda(){clearTimeout(t);if(!visto||parado)return;t=setTimeout(function(){i=(i+1)%passos.length;mostra();anda()},passos[i][2])}
+    mostra();
+    new IntersectionObserver(function(e){visto=e[0].isIntersecting;anda()},{threshold:.35}).observe(el);
+    btn.addEventListener('click',function(){parado=!parado;btn.setAttribute('aria-pressed',parado);btn.setAttribute('aria-label',btn.getAttribute('aria-label').replace(parado?'Pausar':'Continuar',parado?'Continuar':'Pausar'));anda()});
+  }
+  if(!reduz&&'IntersectionObserver' in window){
+    cena('cena1',[[0,0,1500],[1,0,450],[2,0,900],[2,1,380],[2,2,380],[2,3,800],[2,4,1100],[2,5,1300],[2,6,1300],[2,7,3600]]);
+    cena('cena2',[[0,0,900],[1,0,850],[2,0,1100],[3,0,850],[4,0,1100],[5,0,800],[6,0,1300],[7,0,3800]]);
+  }
+
   /* indicação */
   var msg='Olha esse app feito só pra banho e tosa: agenda organizada, aviso pro tutor no WhatsApp e Pix na hora, tudo pelo celular. Lembrei de você! 🐾 https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';
   $('compartilhar-zap').href='https://wa.me/?text='+encodeURIComponent(msg);
