@@ -187,6 +187,17 @@
     },{amount:.5});
   }
 
+  /* logo: ao carregar, chega correndo com o mesmo rastro colorido do slogan */
+  if(M&&!reduz){(function(){
+    var lg=q0('.marca'),corre=function(){
+      var r=lg.getBoundingClientRect(),n=q0('.topo nav').getBoundingClientRect(),de=innerWidth>980?Math.min(n.left-r.right-20,320):n.right-r.right-6;
+      M.animate(lg,{opacity:[0,1]},{duration:.12,delay:.15});
+      M.animate(lg,{x:[de,0],skewX:[16,0]},{type:'spring',stiffness:150,damping:18,delay:.15});
+      [].forEach.call(lg.querySelectorAll('i'),function(e,k){M.animate(e,{opacity:[0,1,1,0],scaleX:[.2,1.25,1,0]},{duration:.95,times:[0,.25,.6,1],delay:.18+k*.06})});
+    };
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(corre);
+  })()}else q0('.marca').style.opacity='';
+
   /* slogan: uma palavra de cada vez, na mesma linha; "VaptPet!" entra correndo, com os traços do logo */
   if(M&&!reduz){
     var sl=$('slogan'),pal=qs(':scope>span',sl),tr=qs('i',sl),slc=[];

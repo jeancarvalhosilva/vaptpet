@@ -38,6 +38,12 @@ a{color:inherit}svg{display:block}
 .topo.rolou{box-shadow:0 1px 0 rgba(13,26,36,.08)}
 .topo .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .marca{display:flex;align-items:center;gap:9px;text-decoration:none;color:#0F2942;font:700 24px/1 NunitoMarca,sans-serif;letter-spacing:-.01em}
+.marca{position:relative}
+.topo nav{position:relative;z-index:1}
+.marca>i{position:absolute;left:calc(100% + 6px);height:3px;border-radius:4px;opacity:0;transform-origin:0 50%;pointer-events:none}
+.marca>i:nth-of-type(1){top:22%;width:46px;background:#12BBCE}
+.marca>i:nth-of-type(2){top:50%;width:68px;background:#FF6B4A}
+.marca>i:nth-of-type(3){top:78%;width:38px;background:#12BBCE}
 .marca b{font-weight:900}.marca img{width:40px;height:30px}
 .topo nav{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:16px}
 .topo nav a{white-space:nowrap}.topo nav a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0}
