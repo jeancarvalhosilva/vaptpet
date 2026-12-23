@@ -247,15 +247,19 @@
     if(navigator.clipboard)navigator.clipboard.writeText(lnk).then(ok,falha);else falha();
   })});
 
-  /* aviso de cookies */
-  var ck=$('cookies'),visto=false;try{visto=localStorage.getItem('vp-cookies')==='1'}catch(e){}
-  if(!visto)ck.classList.add('on');
-  $('cookies-ok').addEventListener('click',function(){ck.classList.remove('on');try{localStorage.setItem('vp-cookies','1')}catch(e){}});
+  /* menu do celular */
+  var bm=$('abre-menu'),menu=$('menu');
+  function abreMenu(on){menu.classList.toggle('aberto',on);bm.setAttribute('aria-expanded',on);bm.setAttribute('aria-label',on?'Fechar menu':'Menu')}
+  bm.addEventListener('click',function(){abreMenu(bm.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')&&menu.classList.contains('aberto')){abreMenu(false);setTimeout(function(){bm.focus({preventScroll:true})},0)}});
+  document.addEventListener('click',function(e){if(!e.target.closest('#topo')&&menu.classList.contains('aberto')){abreMenu(false);if(document.activeElement===document.body)bm.focus({preventScroll:true})}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('aberto')){abreMenu(false);bm.focus()}});
+  topo.addEventListener('focusout',function(e){if(e.relatedTarget&&!e.relatedTarget.closest('#topo'))abreMenu(false)});
 
-  /* Meta Pixel: contatos por botão (data-origem) */
+  /* Meta Pixel: contatos por botão (data-origem), só com consentimento (assets/consentimento.js) */
   document.addEventListener('click',function(ev){
-    var a=ev.target.closest&&ev.target.closest('a,button');if(!a||typeof fbq!=='function')return;
-    var cop=a.classList.contains('js-cop');if(cop||a.classList.contains('js-ind')){fbq('trackCustom','Indicacao',{canal:cop?'link':'whatsapp'});return}
-    if(a.classList.contains('js-zap'))fbq('track','Lead',{content_name:'WhatsApp - '+(a.dataset.origem||'site')});
+    var a=ev.target.closest&&ev.target.closest('a,button');if(!a||!window.vpMede)return;
+    var cop=a.classList.contains('js-cop');if(cop||a.classList.contains('js-ind')){vpMede('trackCustom','Indicacao',{canal:cop?'link':'whatsapp'});return}
+    if(a.classList.contains('js-zap'))vpMede('track','Lead',{content_name:'WhatsApp - '+(a.dataset.origem||'site')});
   });
 })();
