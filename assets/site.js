@@ -241,11 +241,11 @@
 
   /* indicação */
   var msg='Olha esse app feito só pra banho e tosa: agenda organizada, aviso pro tutor no WhatsApp e Pix na hora, tudo pelo celular. Lembrei de você! 🐾 https://vaptpet.com.br/?utm_source=indicacao&utm_medium=whatsapp';
-  $('compartilhar-zap').href='https://wa.me/?text='+encodeURIComponent(msg);
-  $('copiar').addEventListener('click',function(){
-    var lnk='https://vaptpet.com.br/?utm_source=indicacao&utm_medium=link',ok=function(){$('copiado').textContent='Link copiado! Agora é só colar na conversa.'},falha=function(){$('copiado').textContent=lnk};
+  [].forEach.call(document.querySelectorAll('.js-ind'),function(a){a.href='https://wa.me/?text='+encodeURIComponent(msg)});
+  [].forEach.call(document.querySelectorAll('.js-cop'),function(b){var t=b.querySelector('span'),volta;b.addEventListener('click',function(){
+    var lnk='https://vaptpet.com.br/?utm_source=indicacao&utm_medium=link',diz=function(x,ok){clearTimeout(volta);b.classList.toggle('foi',ok);t.textContent=x;volta=setTimeout(function(){b.classList.remove('foi');t.textContent='Copiar link'},2400)},ok=function(){diz('Link copiado!',true)},falha=function(){diz('Não deu para copiar',false)};
     if(navigator.clipboard)navigator.clipboard.writeText(lnk).then(ok,falha);else falha();
-  });
+  })});
 
   /* aviso de cookies */
   var ck=$('cookies'),visto=false;try{visto=localStorage.getItem('vp-cookies')==='1'}catch(e){}
@@ -255,7 +255,7 @@
   /* Meta Pixel: contatos por botão (data-origem) */
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a,button');if(!a||typeof fbq!=='function')return;
-    if(a.id==='compartilhar-zap'||a.id==='copiar'){fbq('trackCustom','Indicacao',{canal:a.id==='copiar'?'link':'whatsapp'});return}
+    var cop=a.classList.contains('js-cop');if(cop||a.classList.contains('js-ind')){fbq('trackCustom','Indicacao',{canal:cop?'link':'whatsapp'});return}
     if(a.classList.contains('js-zap'))fbq('track','Lead',{content_name:'WhatsApp - '+(a.dataset.origem||'site')});
   });
 })();
