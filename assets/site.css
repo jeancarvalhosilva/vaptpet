@@ -73,7 +73,10 @@ a{color:inherit}svg{display:block}
 .rodape{font-size:15px;color:var(--cinza);border-top:1px solid var(--fio)}
 .rodape .wrap{padding-block:32px 40px;display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:space-between}
 .rodape nav{display:flex;flex-wrap:wrap;gap:10px 26px}
-@media(max-width:760px){.rodape .wrap{padding-bottom:110px}}
+.rodape .r-l{margin:0;flex:1 1 100%}
+/* o botão segue a linha do texto; o ::after dá 44 px de toque, só para baixo, sem cobrir o link da linha de cima */
+.rodape .ck-link{display:inline-block;position:relative;vertical-align:baseline;min-height:auto}
+.rodape .ck-link::after{content:"";position:absolute;left:0;right:0;top:0;height:44px}
 .texto{max-width:740px;margin:0 auto;padding:clamp(40px,6vw,80px) 22px var(--vao)}
 .texto h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
 .texto h2{font-size:22px;line-height:1.25;letter-spacing:-.015em;margin:42px 0 10px}
